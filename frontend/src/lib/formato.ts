@@ -33,3 +33,25 @@ export const ETIQUETA_ESTADO: Record<EstadoEvento, string> = {
   CANCELLED: "Cancelado",
   FINISHED: "Finalizado",
 };
+
+
+export function esEventoProximo(
+  fecha: string,
+): boolean {
+  const tiempo = new Date(fecha).getTime();
+
+  return (
+    Number.isFinite(tiempo) &&
+    tiempo > Date.now()
+  );
+}
+
+export function formatearFechaCorta(
+  iso: string,
+): string {
+  return new Intl.DateTimeFormat("es-CO", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  }).format(new Date(iso));
+}

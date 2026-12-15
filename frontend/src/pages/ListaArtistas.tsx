@@ -1,75 +1,152 @@
+
 import { useState } from "react";
-import { Campo } from "../componentes/Campo";
-import { Boton } from "../componentes/Boton";
 import { useQuery } from "@tanstack/react-query";
-import { listarArtistas, artistaPorNombre } from "../api/catalogo";
+
+import { listarArtistas } from "../api/catalogo";
 import { Cargando } from "../componentes/Cargando";
-import { EnlaceBoton } from "../componentes/EnlaceBoton";
 import { EstadoError } from "../componentes/EstadoError";
 import { EstadoVacio } from "../componentes/EstadoVacio";
-import { Tarjeta } from "../componentes/Tarjeta";
-import { RUTAS } from "../lib/rutas";
+import { TarjetaArtista } from "../componentes/TarjetaArtista";
+import { IconoBuscar } from "../componentes/iconos";
+import { normalizar } from "../lib/formato";
 
 export default function ListaArtistas() {
-  const [input, setInput] = useState("");
-  const [name, setName] = useState("");
-  const { data, isPending, isError, refetch } = useQuery({
-    queryKey: ["artistas", name],
-    queryFn: async () =>
-      name ? [await artistaPorNombre(name)] : listarArtistas(),
+  const [busqueda, setBusqueda] = useState("");
+  const [genero, setGenero] = useState("");
+
+  const {
+    data,
+    isPending,
+    isError,
+    refetch,
+  } = useQuery({
+    queryKey: ["artistas"],
+    queryFn: listarArtistas,
   });
 
-  return (
-    <div>
-      <h1 className="mb-6 font-titulo text-2xl font-bold">Artistas</h1>
+  const generos = [
+    ...new Set(
+      (data ?? [])
+        .map((a) => a.genre)
+        .filter(Boolean),
+    ),
+  ].sort((a, b) => a.localeCompare(b, "es"));
 
-      <form
-        className="mb-4 flex items-end gap-2"
-        onSubmit={(e) => {
-          e.preventDefault();
-          setName(input.trim());
-        }}
-      >
-        <Campo
-          etiqueta="Nombre artístico exacto"
-          value={input}
-          onChange={(e) => setInput(e.target.value)}
+  const texto = normalizar(busqueda.trim());
+
+  const artistas = (data ?? [])
+    .filter((a) => {
+      if (genero && a.genre !== genero) {
+        return false;
+      }
+
+      const contenido = normalizar(
+        `${a.stageName} ${a.genre} ${a.country}`,
+      );
+
+      return contenido.includes(texto);
+    })
+    .sort((a, b) =>
+      a.stageName.localeCompare(b.stageName, "es"),
+    );
+
+  return (
+    <div className="pb-12">
+
+      <section className="mb-10 pt-6 sm:pt-10">
+        <p className="pp-kicker mb-4">
+          Talento en escena
+        </p>
+
+        <h1 className="max-w-3xl font-titulo text-4xl font-bold sm:text-6xl">
+          Conoce a los{" "}
+          <span className="text-pulse-lime">
+            artistas.
+          </span>
+        </h1>
+
+        <p className="mt-5 max-w-xl leading-relaxed text-pulse-muted">
+          Descubre nuevos talentos y encuentra los
+          próximos eventos de tus artistas favoritos.
+        </p>
+      </section>
+
+      {/* Buscador */}
+      <div className="relative mb-6">
+        <IconoBuscar className="pointer-events-none absolute left-5 top-1/2 size-5 -translate-y-1/2 text-pulse-muted" />
+
+        <input
+          type="search"
+          aria-label="Buscar artistas"
+          placeholder="Nombre, género o país"
+          value={busqueda}
+          onChange={(e) =>
+            setBusqueda(e.target.value)
+          }
+          className="h-14 w-full rounded-xl border border-pulse-border bg-pulse-surface pl-14 pr-5 placeholder:text-pulse-muted"
         />
-        <Boton type="submit">Buscar</Boton>
-        <Boton
-          variante="secundario"
-          onClick={() => {
-            setName("");
-            setInput("");
-          }}
-        >
-          Todos
-        </Boton>
-      </form>
+      </div>
+
+      {/* Filtro por género */}
+      <div className="mb-8 flex flex-wrap gap-2">
+        {["", ...generos].map((g) => (
+          <button
+            key={g}
+            type="button"
+            aria-pressed={genero === g}
+            onClick={() => setGenero(g)}
+            className={`min-h-10 rounded-full border px-5 py-2 text-sm font-medium transition-colors ${
+              genero === g
+                ? "border-pulse-lime bg-pulse-lime text-pulse-bg"
+                : "border-pulse-border bg-pulse-surface text-pulse-muted hover:border-pulse-lime"
+            }`}
+          >
+            {g || "Todos"}
+          </button>
+        ))}
+      </div>
+
+      <div className="mb-8 flex items-center justify-between gap-3 border-t border-pulse-border pt-6">
+        <h2 className="font-titulo text-xl font-bold">
+          Explorar artistas
+        </h2>
+
+        {!isPending && !isError && (
+          <p className="text-sm text-pulse-muted">
+            {artistas.length} artistas
+          </p>
+        )}
+      </div>
+
       {isPending ? (
-        <Cargando mensaje="Cargando artistas…" />
+        <Cargando mensaje="Cargando artistas..." />
       ) : isError ? (
         <EstadoError
           mensaje="No pudimos cargar los artistas."
           onReintentar={() => refetch()}
         />
-      ) : data.length === 0 ? (
-        <EstadoVacio mensaje="Aún no hay artistas registrados." />
+      ) : artistas.length === 0 ? (
+        <div className="py-10">
+          <EstadoVacio mensaje="No encontramos artistas que coincidan con tu búsqueda." />
+
+          <div className="mt-5 flex justify-center">
+            <button
+              type="button"
+              onClick={() => {
+                setBusqueda("");
+                setGenero("");
+              }}
+              className="rounded-lg bg-pulse-lime px-5 py-3 text-sm font-semibold text-pulse-bg"
+            >
+              Limpiar filtros
+            </button>
+          </div>
+        </div>
       ) : (
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {data.map((a) => (
-            <li key={a.id}>
-              <Tarjeta className="flex h-full flex-col">
-                <h2 className="font-titulo text-lg font-bold">{a.stageName}</h2>
-                <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-                  {a.genre} · {a.country}
-                </p>
-                <div className="mt-auto pt-4">
-                  <EnlaceBoton variante="secundario" to={RUTAS.artista(a.id)}>
-                    Ver perfil
-                  </EnlaceBoton>
-                </div>
-              </Tarjeta>
+        <ul className="grid grid-cols-2 gap-x-6 gap-y-12 sm:grid-cols-3 lg:grid-cols-5">
+          {artistas.map((artista) => (
+            <li key={artista.id}>
+              <TarjetaArtista artista={artista} />
             </li>
           ))}
         </ul>

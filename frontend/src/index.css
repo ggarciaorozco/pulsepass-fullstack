@@ -1,47 +1,413 @@
+
 @import "tailwindcss";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* ========================================
+   PULSEPASS — DESIGN SYSTEM
+   ======================================== */
+
 @theme {
-  --color-marca-50: #eef2ff;
-  --color-marca-500: #c4b5fd;
-  --color-marca-600: #7c3aed;
-  --color-marca-700: #6d28d9;
-  --color-acento-500: #ec4899;
+  --color-marca-50: #f5fbdc;
+  --color-marca-500: #d8fa55;
+  --color-marca-600: #526b13;
+  --color-marca-700: #40540e;
+  --color-acento-500: #b8db38;
+
+  --color-pulse-bg: #101010;
+  --color-pulse-surface: #1c1c1c;
+  --color-pulse-elevated: #252525;
+  --color-pulse-border: #343434;
+  --color-pulse-text: #f5f5f0;
+  --color-pulse-muted: #a3a3a3;
+  --color-pulse-lime: #d8fa55;
+
   --font-titulo: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
   --font-cuerpo: "Inter", ui-sans-serif, system-ui, sans-serif;
 }
 
+/* ========================================
+   GLOBAL STYLES
+   ======================================== */
+
+:root {
+  color-scheme: dark;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
 body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: #101010;
+  color: #f5f5f0;
   font-family: var(--font-cuerpo);
 }
-:root { color-scheme: dark; }
-body { background: #0b1020; }
-.dark { --color-slate-950: #0b1020; --color-slate-900: #151d32; --color-slate-800: #29334d; }
-main { min-width: 0; overflow-wrap: anywhere; }
-main h1, main h2 { font-family: var(--font-titulo); letter-spacing: -.025em; }
-main h1 { line-height: 1.15; }
-.pp-shell { background-image: radial-gradient(ellipse at 15% 0%, #30205b55, transparent 45%), radial-gradient(ellipse at 100% 35%, #143e6550, transparent 35%); }
-.pp-card { border: 1px solid #34405a; background: linear-gradient(145deg,#1c2540,#151d32); box-shadow: 0 12px 30px #05081745; min-width:0; }
-.pp-hero { position:relative; isolation:isolate; overflow:hidden; background: linear-gradient(100deg,#26164f 5%,#301a65 48%,#8a285c 100%); border:1px solid #ad79ff55; padding:clamp(1.5rem,5vw,4rem); min-height:310px; display:flex; flex-direction:column; justify-content:center; }
-.pp-hero::before { content:''; position:absolute; inset:0; z-index:-1; background: url('/pulse-wave.svg') right center / auto 100% no-repeat; opacity:.7; }
-.pp-hero h1 { max-width:680px; font-size:clamp(2.25rem,6vw,4.25rem); letter-spacing:-.055em; line-height:1.02; }
-.pp-kicker { color:#d8b4fe; font-size:.75rem; font-weight:700; letter-spacing:.15em; text-transform:uppercase; }
-.pp-poster { min-height:145px; position:relative; display:flex; align-items:flex-end; padding:1rem; overflow:hidden; border-radius:14px; background:linear-gradient(130deg,#4c1d95,#be185d); }
-.pp-poster::before { content:''; position:absolute; inset:0; background:url('/pulse-wave.svg') center / cover; opacity:.65; }
-.pp-poster > * { position:relative; }
-.pp-poster[data-category="SPORTS"] { background:linear-gradient(130deg,#065f46,#0369a1); }
-.pp-poster[data-category="TECHNOLOGY"] { background:linear-gradient(130deg,#1e40af,#0e7490); }
-.pp-poster[data-category="EDUCATION"] { background:linear-gradient(130deg,#4338ca,#0f766e); }
-.pp-poster[data-category="CULTURE"] { background:linear-gradient(130deg,#9a3412,#9d174d); }
-.pp-event { transition:transform .2s,border-color .2s; }
-.pp-event:hover { transform:translateY(-3px); border-color:#a78bfa; }
-.pp-auth { padding-top:clamp(1rem,4vw,3rem); }
-.pp-auth .pp-card { padding:clamp(1rem,4vw,2rem); }
-.pp-ticket { border-top:4px solid #a78bfa; position:relative; }
-.pp-ticket .font-mono { border-block:1px dashed #64748b; padding:12px 0; color:#d8b4fe; }
-.pp-panel form { background:#151d32; border:1px solid #34405a; border-radius:16px; padding:clamp(1rem,3vw,2rem); }
-main input, main select, main textarea { max-width:100%; min-width:0; }
-main a:not([class]) { color:#c4b5fd; }
-@media(max-width:639px) { .pp-hero::before { opacity:.25; } .pp-hero { min-height:280px; } main input,main select,main textarea { font-size:16px; } }
-@media(prefers-reduced-motion:reduce) { *,*::before,*::after { transition:none!important; animation:none!important; } }
+
+.dark {
+  --color-slate-950: #101010;
+  --color-slate-900: #1c1c1c;
+  --color-slate-800: #292929;
+  --color-slate-700: #3b3b3b;
+  --color-slate-600: #666666;
+  --color-slate-500: #929292;
+  --color-slate-400: #a3a3a3;
+  --color-slate-300: #cccccc;
+  --color-slate-200: #e4e4e4;
+  --color-slate-100: #f5f5f0;
+}
+
+::selection {
+  background: #d8fa55;
+  color: #101010;
+}
+
+:focus-visible {
+  outline: 2px solid #d8fa55;
+  outline-offset: 4px;
+}
+
+button:not(:disabled) {
+  cursor: pointer;
+}
+
+main {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+main h1,
+main h2,
+main h3 {
+  font-family: var(--font-titulo);
+  letter-spacing: -0.035em;
+}
+
+main h1 {
+  line-height: 1.08;
+}
+
+main input,
+main select,
+main textarea {
+  max-width: 100%;
+  min-width: 0;
+}
+
+main a:not([class]) {
+  color: #d8fa55;
+}
+
+/* ========================================
+   APPLICATION SHELL
+   ======================================== */
+
+.pp-shell {
+  background: #101010;
+}
+
+/* ========================================
+   CARDS
+   ======================================== */
+
+.pp-card {
+  min-width: 0;
+  background: #1c1c1c;
+  border: 1px solid #343434;
+  box-shadow: none;
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease;
+}
+
+.pp-card:hover {
+  border-color: #505050;
+}
+
+/* ========================================
+   HERO
+   ======================================== */
+
+.pp-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 420px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(1.5rem, 5vw, 4.5rem);
+  background: #191919;
+  border: 1px solid #343434;
+}
+
+.pp-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(
+      90deg,
+      #101010 0%,
+      #101010dd 45%,
+      #10101022 100%
+    ),
+    url("/pulse-wave.svg") right center / auto 100% no-repeat;
+  opacity: 0.65;
+}
+
+.pp-hero h1 {
+  max-width: 720px;
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.065em;
+}
+
+.pp-kicker {
+  color: #d8fa55;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+/* ========================================
+   EVENT POSTERS
+   ======================================== */
+
+.pp-poster {
+  position: relative;
+  min-height: 190px;
+  display: flex;
+  align-items: flex-end;
+  padding: 1rem;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #303c22;
+}
+
+.pp-poster::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("/pulse-wave.svg") center / cover;
+  opacity: 0.2;
+}
+
+.pp-poster > * {
+  position: relative;
+}
+
+.pp-poster[data-category="SPORTS"] {
+  background: #243e32;
+}
+
+.pp-poster[data-category="TECHNOLOGY"] {
+  background: #263c49;
+}
+
+.pp-poster[data-category="EDUCATION"] {
+  background: #3d3549;
+}
+
+.pp-poster[data-category="CULTURE"] {
+  background: #49372b;
+}
+
+.pp-event {
+  transition:
+    transform 200ms ease,
+    border-color 200ms ease;
+}
+
+@media (hover: hover) {
+  .pp-event:hover {
+    transform: translateY(-4px);
+    border-color: #d8fa55;
+  }
+}
+
+/* ========================================
+   AUTHENTICATION
+   ======================================== */
+
+.pp-auth {
+  padding-top: clamp(1rem, 4vw, 3rem);
+}
+
+.pp-auth .pp-card {
+  padding: clamp(1rem, 4vw, 2rem);
+}
+
+/* ========================================
+   DIGITAL TICKETS
+   ======================================== */
+
+.pp-ticket {
+  position: relative;
+  border-top: 4px solid #d8fa55;
+}
+
+.pp-ticket .font-mono {
+  padding: 12px 0;
+  color: #d8fa55;
+  border-block: 1px dashed #666666;
+}
+
+/* ========================================
+   ADMINISTRATION
+   ======================================== */
+
+.pp-panel form {
+  padding: clamp(1rem, 3vw, 2rem);
+  background: #1c1c1c;
+  border: 1px solid #343434;
+  border-radius: 12px;
+}
+
+/* ========================================
+   SCROLLBAR
+   ======================================== */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #101010;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #424242;
+  border-radius: 8px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #666666;
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+   ======================================== */
+
+@media (max-width: 639px) {
+  .pp-hero {
+    min-height: 360px;
+  }
+
+  .pp-hero::before {
+    opacity: 0.3;
+  }
+
+  main input,
+  main select,
+  main textarea {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+
+/* ========================================
+   HERO — EDITORIAL PHOTOGRAPHY
+   ======================================== */
+
+.pp-hero {
+  min-height: 480px;
+  border: none;
+  background: #191919;
+}
+
+.pp-hero::before {
+  background:
+    linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.92) 0%,
+      rgba(0, 0, 0, 0.68) 45%,
+      rgba(0, 0, 0, 0.12) 100%
+    ),
+    url("/images/hero.jpg") center / cover no-repeat;
+
+  opacity: 1;
+}
+
+.pp-hero h1 {
+  max-width: 750px;
+  text-wrap: balance;
+}
+
+@media (max-width: 639px) {
+  .pp-hero {
+    min-height: 420px;
+  }
+
+  .pp-hero::before {
+    background:
+      linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.95),
+        rgba(0, 0, 0, 0.35)
+      ),
+      url("/images/hero.jpg") center / cover no-repeat;
+
+    opacity: 1;
+  }
+}
+
+
+/* Mobile hero refinements */
+
+@media (max-width: 639px) {
+  .pp-hero {
+    min-height: 380px;
+    padding: 24px;
+    justify-content: flex-end;
+    border-radius: 16px;
+  }
+
+  .pp-hero h1 {
+    font-size: clamp(2rem, 8vw, 2.8rem);
+    line-height: 1.05;
+    letter-spacing: -0.05em;
+  }
+
+  .pp-hero .pp-kicker {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+  }
+
+  .pp-hero::before {
+    background:
+      linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.95) 0%,
+        rgba(0, 0, 0, 0.65) 45%,
+        rgba(0, 0, 0, 0.10) 100%
+      ),
+      url("/images/hero.jpg") center / cover no-repeat;
+  }
+}
+
+
