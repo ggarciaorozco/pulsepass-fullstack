@@ -50,13 +50,15 @@ Los enums (`EventCategory`, `EventStatus`, `TicketType`, `TicketStatus`) se guar
 
 Ubicadas en `src/main/resources/db/migration`. Una base vacía se reconstruye ejecutándolas en orden.
 
+
 | Migración | Objetivo |
 |---|---|
-| `V1__create_schema.sql` | Crea `venues`, `events`, `artists`, `event_artists`, `users`, `user_profiles` y `tickets` con PK, FK, UNIQUE, CHECK e índices |
-| `V2__insert_initial_artists.sql` | Inserta los artistas iniciales: Solar Beat, Neon Waves, Caribbean Sound, Ocean Drive y Digital Pulse |
-| `V3__add_streaming_url_to_event.sql` | Agrega `streaming_url VARCHAR(500)` nullable a `events` |
+| V1__create_schema.sql | Crea el esquema relacional inicial, entidades, restricciones e índices. |
+| V2__insert_initial_artists.sql | Inserta los artistas iniciales. |
+| V3__add_streaming_url_to_event.sql | Agrega la URL de streaming opcional a los eventos. |
+| V4__add_auth_to_users.sql | Agrega credenciales, roles de usuario y permite teléfonos opcionales. |
+| V5__insert_initial_venues.sql | Inserta las sedes iniciales. |
 
-`spring.jpa.hibernate.ddl-auto=validate`: Hibernate solo valida el esquema, nunca lo crea ni lo modifica.
 
 ## Repositories y consultas
 
@@ -92,13 +94,16 @@ Las pruebas de integración usan PostgreSQL real con Testcontainers. Flyway cons
 | `TicketRepositoryIT` | Ticket → User y Event, ventas PAID, restricciones UNIQUE, CHECK y FK |
 | `EventSearchIT` | Búsquedas por artista, ciudad y eventos recomendados |
 
+
 ## Cómo ejecutar
 
-Con Docker abierto, desde la raíz del proyecto:
+### 1. Ejecutar las pruebas automatizadas
+
+Con Docker abierto, desde la carpeta `backend/`:
 
 ```bash
-# Windows
-mvnw clean test
+# Windows CMD
+mvnw.cmd clean test
 
 # Linux / macOS
 ./mvnw clean test
@@ -108,7 +113,52 @@ Debe terminar en `BUILD SUCCESS`.
 
 El `pom.xml` configura Surefire para incluir también las clases terminadas en `IT`, que Maven ignora por defecto.
 
-Para ejecutar la aplicación con una base de datos local, define las variables de entorno `DB_USERNAME` y `DB_PASSWORD` y crea una base llamada `pulsepass` en `localhost:5432`.
+### 2. Configurar la base de datos
+
+La aplicación requiere una base de datos PostgreSQL llamada `pulsepass`, disponible en `localhost:5432`.
+
+### 3. Configurar las variables de entorno
+
+Antes de iniciar el backend, define las siguientes variables desde Windows CMD:
+
+```cmd
+set "DB_URL=jdbc:postgresql://localhost:5432/pulsepass"
+set "DB_USERNAME=postgres"
+set "DB_PASSWORD=YOUR_DATABASE_PASSWORD"
+set "PULSEPASS_JWT_SECRET_BASE64=YOUR_BASE64_SECRET"
+```
+
+Para generar una clave JWT segura en Base64:
+
+```cmd
+python -c "import secrets,base64; print(base64.b64encode(secrets.token_bytes(48)).decode())"
+```
+
+Reemplaza los valores de ejemplo en tu configuración local. No almacenes credenciales reales en el repositorio.
+
+### 4. Ejecutar el backend
+
+Desde la carpeta `backend/`:
+
+```bash
+# Windows CMD
+mvnw.cmd spring-boot:run
+
+# Linux / macOS
+./mvnw spring-boot:run
+```
+
+Flyway ejecutará automáticamente las migraciones pendientes de la base de datos.
+
+El backend estará disponible en:
+
+http://localhost:8080
+
+### 5. Inicio automático en Windows
+
+También es posible iniciar la aplicación completa utilizando el script `iniciar-pulsepass.bat`, ubicado en la raíz del repositorio.
+
+Consulta el README principal para conocer las instrucciones de configuración.
 
 ## Estructura
 
