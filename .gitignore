@@ -26,3 +26,6 @@
 # Operating system
 .DS_Store
 Thumbs.db
+
+# Local credentials
+config-local.bat
