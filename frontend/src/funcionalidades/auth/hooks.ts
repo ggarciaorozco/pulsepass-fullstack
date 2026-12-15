@@ -14,7 +14,7 @@ export function useSalir(): () => void {
   const { cerrarSesion } = useAuth();
   const navigate = useNavigate();
   return () => {
-    cerrarSesion();
-    navigate(RUTAS.inicio);
+  navigate(RUTAS.inicio, { replace: true });
+  cerrarSesion();
   };
 }

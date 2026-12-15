@@ -4,6 +4,17 @@ import tailwindcss from '@tailwindcss/vite'
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
-  server: { proxy: { '/api': 'http://localhost:8080' } },
-  test: { environment: 'jsdom', setupFiles: './src/test/setup.ts' },
+
+  server: {
+    proxy: {
+      '/api': 'http://localhost:8080',
+    },
+  },
+
+  test: {
+    environment: 'jsdom',
+    setupFiles: './src/test/setup.ts',
+    maxWorkers: 1,
+    fileParallelism: false,
+  },
 })

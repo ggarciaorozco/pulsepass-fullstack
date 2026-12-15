@@ -53,14 +53,26 @@ export function AuthProvider({
       return () => clearTimeout(timer);
     }
   }, [sesion, cerrarSesion]);
+
   const iniciarSesion = async (email: string, password: string) => {
-    const r = await iniciarSesionApi(email, password);
-    queryClient.clear();
-    sessionStorage.setItem(
-      TOKEN_KEY,
-      JSON.stringify({ token: r.token, expiraEn: r.expiraEn }),
-    );
-    setSesion({ estado: "autenticado", ...r });
+  const r = await iniciarSesionApi(email, password);
+
+  await queryClient.cancelQueries();
+
+  sessionStorage.setItem(
+    TOKEN_KEY,
+    JSON.stringify({
+      token: r.token,
+      expiraEn: r.expiraEn,
+    }),
+  );
+
+  queryClient.clear();
+
+  setSesion({
+    estado: "autenticado",
+    ...r,
+    });
   };
   const tieneRol = (...roles: Rol[]) =>
     sesion.estado === "autenticado" &&
