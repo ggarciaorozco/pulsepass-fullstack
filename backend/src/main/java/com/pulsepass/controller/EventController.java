@@ -14,32 +14,55 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/events")
 public class EventController {
+
     private final EventService service;
 
-    public EventController(EventService service) { this.service = service; }
+    public EventController(EventService service) {
+        this.service = service;
+    }
+
+    // Consultar todos los eventos (ADMIN)
+    @GetMapping
+    public List<EventResponse> all() {
+        return service.listAll();
+    }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public EventResponse create(@Valid @RequestBody EventCreateRequest request) { return service.create(request); }
+    public EventResponse create(
+            @Valid @RequestBody EventCreateRequest request) {
+        return service.create(request);
+    }
 
     @GetMapping("/published")
-    public List<EventResponse> published() { return service.listPublished(); }
+    public List<EventResponse> published() {
+        return service.listPublished();
+    }
 
     @GetMapping("/by-artist")
-    public List<EventResponse> byArtist(@RequestParam String stageName, @AuthenticationPrincipal AuthenticatedUser actor) {
+    public List<EventResponse> byArtist(
+            @RequestParam String stageName,
+            @AuthenticationPrincipal AuthenticatedUser actor) {
         return service.findByArtist(stageName, actor);
     }
 
     @GetMapping("/{eventCode}")
-    public EventResponse byCode(@PathVariable String eventCode, @AuthenticationPrincipal AuthenticatedUser actor) {
+    public EventResponse byCode(
+            @PathVariable String eventCode,
+            @AuthenticationPrincipal AuthenticatedUser actor) {
         return service.getByCode(eventCode, actor);
     }
 
     @PatchMapping("/{eventCode}/publish")
-    public EventResponse publish(@PathVariable String eventCode) { return service.publish(eventCode); }
+    public EventResponse publish(
+            @PathVariable String eventCode) {
+        return service.publish(eventCode);
+    }
 
     @PostMapping("/{eventCode}/artists/{artistId}")
-    public EventResponse addArtist(@PathVariable String eventCode, @PathVariable Long artistId) {
+    public EventResponse addArtist(
+            @PathVariable String eventCode,
+            @PathVariable Long artistId) {
         return service.addArtist(eventCode, artistId);
     }
 }

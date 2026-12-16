@@ -61,6 +61,16 @@ public class EventService {
                 .stream().map(EventResponse::from).toList();
     }
 
+    /** Consulta administrativa de todos los eventos. */
+    @Transactional(readOnly = true)
+    public List<EventResponse> listAll() {
+    return events.findAll()
+            .stream()
+            .sorted((a, b) -> a.getEventDate().compareTo(b.getEventDate()))
+            .map(EventResponse::from)
+            .toList();
+    }
+
     public EventResponse publish(String eventCode) {
         Event event = events.findByEventCode(eventCode).orElseThrow(() -> new NotFoundException("Evento no encontrado"));
         if (event.getStatus() != EventStatus.DRAFT) throw new ConflictException("Solo se puede publicar un evento en borrador");
