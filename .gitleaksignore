@@ -1,0 +1,2 @@
+# Test-only JWT signing key. Never used in production.
+73252d385666b6c2e7af1d692493654f6727fb6c:backend/src/test/resources/application.properties:generic-api-key:2
