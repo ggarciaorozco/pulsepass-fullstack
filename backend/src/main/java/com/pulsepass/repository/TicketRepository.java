@@ -10,6 +10,8 @@ import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 import java.util.Collection;
+import jakarta.persistence.LockModeType;
+import org.springframework.data.jpa.repository.Lock;
 
 public interface TicketRepository extends JpaRepository<Ticket, Long> {
 
@@ -50,4 +52,19 @@ public interface TicketRepository extends JpaRepository<Ticket, Long> {
 
     // Aforo: tickets que ocupan un cupo (no cancelados)
     long countByEvent_EventCodeAndStatusIn(String eventCode, Collection<TicketStatus> statuses);
+
+    List<Ticket> findByEvent_EventCodeAndStatusIn(
+        String eventCode,
+        Collection<TicketStatus> statuses
+        );
+        
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @Query("""
+        SELECT t
+        FROM Ticket t
+        WHERE t.ticketCode = :ticketCode
+        """)
+    Optional<Ticket> findByTicketCodeForUpdate(
+        @Param("ticketCode") String ticketCode
+    );
 }

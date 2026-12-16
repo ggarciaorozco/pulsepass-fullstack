@@ -158,4 +158,40 @@ class TicketRepositoryIT extends IntegrationTestBase {
         assertEquals("TCK-0102", codes.get(0));
         assertFalse(codes.contains("TCK-0101"));
     }
+
+
+    @Test
+    void recuperaEntradasPagadasYUtilizadasDelEvento() {
+
+        Ticket ticket = ticketRepository
+            .findByTicketCode("TCK-0001")
+            .orElseThrow();
+
+        ticket.markUsed();
+
+        ticketRepository.saveAndFlush(ticket);
+
+        flushAndClear();
+
+        List<Ticket> entradas =
+                ticketRepository.findByEvent_EventCodeAndStatusIn(
+        "CMF-2026",
+                    List.of(
+                            TicketStatus.PAID,
+                            TicketStatus.USED
+                    )
+            );
+
+        Set<String> codigos = entradas.stream()
+                .map(Ticket::getTicketCode)
+                .collect(Collectors.toSet());
+
+        assertEquals(
+                Set.of("TCK-0001", "TCK-0002"),
+                codigos
+        );
+
+        assertEquals(2, entradas.size());
+    }
+
 }

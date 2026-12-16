@@ -77,16 +77,34 @@ public class TicketService {
         return tickets.findByUser_Email(email.trim().toLowerCase()).stream().map(TicketResponse::from).toList();
     }
 
-    /** STAFF/ADMIN (lo exige SecurityConfig). */
+    
+/** STAFF/ADMIN: entradas pagadas y utilizadas del evento. */
     @Transactional(readOnly = true)
     public List<TicketResponse> listPaidByEvent(String eventCode) {
-        if (events.findByEventCode(eventCode).isEmpty()) throw new NotFoundException("Evento no encontrado");
-        return tickets.findByEvent_EventCodeAndStatus(eventCode, TicketStatus.PAID).stream().map(TicketResponse::from).toList();
+
+        if (events.findByEventCode(eventCode).isEmpty()) {
+            throw new NotFoundException("Evento no encontrado");
+        }
+
+        return tickets.findByEvent_EventCodeAndStatusIn(
+                eventCode,
+                List.of(
+                    TicketStatus.PAID,
+                    TicketStatus.USED
+                )
+        )
+        .stream()
+        .map(TicketResponse::from)
+        .toList();
     }
+
 
     /** Propietario o ADMIN. Solo RESERVED/PAID; repetir o cancelar un USED -> 409 sin mutar. */
     public TicketResponse cancel(String ticketCode, AuthenticatedUser actor) {
-        Ticket ticket = find(ticketCode);
+        Ticket ticket = tickets
+        .findByTicketCodeForUpdate(ticketCode)
+        .orElseThrow(() ->
+                new NotFoundException("Ticket no encontrado"));
         if (!ticket.getUser().getId().equals(actor.id()) && !actor.isAdmin()) throw new ForbiddenException("Acceso denegado");
         if (ticket.getStatus() != TicketStatus.PAID && ticket.getStatus() != TicketStatus.RESERVED) {
             throw new ConflictException("El ticket no se puede cancelar en estado " + ticket.getStatus());
@@ -96,14 +114,54 @@ public class TicketService {
     }
 
     /** STAFF/ADMIN (lo exige SecurityConfig). Solo PAID -> USED. */
+    
+/** STAFF/ADMIN: validacion segura de ingreso. */
     public TicketResponse use(String ticketCode) {
-        Ticket ticket = find(ticketCode);
+
+        Ticket ticket = tickets
+                .findByTicketCodeForUpdate(ticketCode)
+                .orElseThrow(() ->
+                    new NotFoundException("Ticket no encontrado"));
+
         if (ticket.getStatus() != TicketStatus.PAID) {
-            throw new ConflictException("El ticket no se puede usar en estado " + ticket.getStatus());
-        }
-        ticket.markUsed();
-        return TicketResponse.from(tickets.saveAndFlush(ticket));
+            throw new ConflictException(
+                    "El ticket no se puede usar en estado "
+                        + ticket.getStatus()
+        );
     }
+
+    Event event = events
+            .findByEventCodeForUpdate(
+                    ticket.getEvent().getEventCode()
+            )
+            .orElseThrow(() ->
+                    new NotFoundException("Evento no encontrado"));
+
+    if (event.getStatus() != EventStatus.PUBLISHED
+            && event.getStatus() != EventStatus.SOLD_OUT) {
+
+        throw new ConflictException(
+                "El evento no permite registrar ingresos"
+        );
+    }
+
+    LocalDateTime now = LocalDateTime.now();
+
+    if (event.getEndDate() != null
+            && !event.getEndDate().isAfter(now)) {
+
+        throw new ConflictException(
+                "El evento ya finalizo"
+        );
+    }
+
+        ticket.markUsed();
+
+        return TicketResponse.from(
+            tickets.saveAndFlush(ticket)
+        );
+    }
+
 
     private Ticket find(String ticketCode) {
         return tickets.findByTicketCode(ticketCode).orElseThrow(() -> new NotFoundException("Ticket no encontrado"));
