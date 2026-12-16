@@ -1,3 +1,4 @@
+
 import { useId } from "react";
 import type { ComponentProps } from "react";
 import clsx from "clsx";
@@ -22,38 +23,50 @@ export function Campo({
 
   return (
     <div className={className}>
+
       <label
         htmlFor={idCampo}
-        className="mb-1 block text-sm font-medium text-slate-900 dark:text-slate-100"
+        className="mb-2 block text-sm font-medium text-pulse-text"
       >
         {etiqueta}
       </label>
+
       <input
+        {...resto}
         id={idCampo}
         aria-invalid={error ? true : undefined}
-        aria-describedby={error || ayuda ? idMensaje : undefined}
+        aria-describedby={
+          error || ayuda ? idMensaje : undefined
+        }
         className={clsx(
-          "min-h-11 w-full rounded-lg border bg-white px-3 py-2 text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marca-600 dark:bg-slate-900 dark:text-slate-100",
-          error ? "border-red-500" : "border-slate-300 dark:border-slate-600",
+          "min-h-12 w-full rounded-xl border bg-pulse-bg px-4 py-3 text-sm text-pulse-text",
+          "placeholder:text-pulse-muted/60",
+          "transition-colors",
+          "focus:border-pulse-lime focus:outline-none",
+          "disabled:cursor-not-allowed disabled:opacity-50",
+          error
+            ? "border-red-500"
+            : "border-pulse-border hover:border-pulse-muted",
         )}
-        {...resto}
       />
+
       {error ? (
         <p
           id={idMensaje}
           role="alert"
-          className="mt-1 text-sm text-red-600 dark:text-red-400"
+          className="mt-2 text-xs text-red-400"
         >
           {error}
         </p>
       ) : ayuda ? (
         <p
           id={idMensaje}
-          className="mt-1 text-sm text-slate-600 dark:text-slate-400"
+          className="mt-2 text-xs leading-relaxed text-pulse-muted"
         >
           {ayuda}
         </p>
       ) : null}
+
     </div>
   );
 }

@@ -411,3 +411,160 @@ main a:not([class]) {
 }
 
 
+/* =========================================
+   EVENT DETAIL & PURCHASE
+   ========================================= */
+
+.pp-purchase-option {
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease;
+}
+
+dialog {
+  color: var(--color-pulse-text);
+  background: var(--color-pulse-surface);
+  border: 1px solid var(--color-pulse-border);
+  border-radius: 20px;
+  max-height: 90dvh;
+  overflow-y: auto;
+}
+
+dialog::backdrop {
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(5px);
+}
+
+@media (max-width: 639px) {
+  dialog {
+    max-width: calc(100vw - 24px);
+    max-height: 90dvh;
+  }
+}
+
+
+/* =========================================
+   DIGITAL TICKETS
+   ========================================= */
+
+.pp-digital-ticket {
+  position: relative;
+}
+
+.pp-ticket-perforation {
+  position: relative;
+  height: 24px;
+  display: flex;
+  align-items: center;
+}
+
+.pp-ticket-perforation::before {
+  content: "";
+  width: 100%;
+  margin-inline: 18px;
+  border-top: 2px dashed var(--color-pulse-border);
+}
+
+.pp-ticket-perforation::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      circle at left center,
+      var(--color-pulse-bg) 12px,
+      transparent 13px
+    ),
+    radial-gradient(
+      circle at right center,
+      var(--color-pulse-bg) 12px,
+      transparent 13px
+    );
+}
+
+/* =========================================
+   PRINT / SAVE TICKET AS PDF
+   ========================================= */
+
+@media print {
+
+  @page {
+    size: A4;
+    margin: 15mm;
+  }
+
+  body {
+    background: white !important;
+  }
+
+  body * {
+    visibility: hidden;
+  }
+
+  .pp-digital-ticket,
+  .pp-digital-ticket * {
+    visibility: visible;
+  }
+
+  .pp-digital-ticket {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+
+    width: 100%;
+    max-width: 460px;
+    margin: 0 auto;
+
+    break-inside: avoid;
+
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .pp-no-print,
+  .pp-no-print *,
+  dialog {
+    display: none !important;
+  }
+
+}
+
+
+/* =========================================
+   AUTHENTICATION & USER PROFILE
+   ========================================= */
+
+input[type="date"] {
+  color-scheme: dark;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  opacity: 0.8;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator:hover {
+  opacity: 1;
+}
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--color-pulse-text);
+
+  -webkit-box-shadow:
+    0 0 0 1000px var(--color-pulse-bg) inset;
+
+  caret-color: var(--color-pulse-text);
+}
+
+input::-ms-reveal,
+input::-ms-clear {
+  display: none;
+}
+
+
+

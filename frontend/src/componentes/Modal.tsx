@@ -30,6 +30,10 @@ export function Modal({ abierto, titulo, onCerrar, children }: ModalProps) {
       ref={ref}
       aria-labelledby={idTitulo}
       onClose={onCerrar}
+      onCancel={(e) => {
+        e.preventDefault();
+        onCerrar();
+      }}
       onClick={(e) => {
         if (e.target === e.currentTarget) onCerrar();
       }}
