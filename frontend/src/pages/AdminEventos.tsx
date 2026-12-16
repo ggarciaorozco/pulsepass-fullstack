@@ -39,6 +39,7 @@ export default function AdminEventos() {
   const q = useQuery({
     queryKey: ["eventos", "admin"],
     queryFn: listarEventosAdmin,
+    refetchInterval: 30000,
   });
 
   const todos = q.data ?? [];

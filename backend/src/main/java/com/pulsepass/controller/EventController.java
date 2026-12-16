@@ -59,6 +59,13 @@ public class EventController {
         return service.publish(eventCode);
     }
 
+
+    @PatchMapping("/{eventCode}/finish")
+    public EventResponse finish(@PathVariable String eventCode) {
+        return service.finish(eventCode);
+    }
+
+
     @PostMapping("/{eventCode}/artists/{artistId}")
     public EventResponse addArtist(
             @PathVariable String eventCode,

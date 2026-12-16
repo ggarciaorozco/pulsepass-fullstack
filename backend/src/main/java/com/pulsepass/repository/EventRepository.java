@@ -71,4 +71,9 @@ public interface EventRepository extends JpaRepository<Event, Long> {
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("SELECT e FROM Event e WHERE e.eventCode = :eventCode")
     Optional<Event> findByEventCodeForUpdate(@Param("eventCode") String eventCode);
+
+    List<Event> findByStatusInAndEndDateLessThanEqual(
+        Collection<EventStatus> statuses,
+        LocalDateTime endDate
+        );
 }

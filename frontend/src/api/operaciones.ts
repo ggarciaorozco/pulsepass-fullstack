@@ -37,18 +37,47 @@ export const usar = (code: string) =>
   http(path(code) + "/use", TicketSchema, { method: "PATCH" });
 export const pagados = (code: string) =>
   http(event(code) + "/tickets/paid", z.array(TicketSchema));
+
 export const EventoForm = z.object({
   eventCode: z
     .string()
-    .regex(/^[A-Za-z0-9_-]+$/)
+    .trim()
+    .regex(
+      /^[A-Za-z0-9_-]+$/,
+      "Utiliza letras, números, guiones o guiones bajos"
+    )
     .max(50),
-  name: z.string().min(1).max(200),
+
+  name: z.string().trim().min(1).max(200),
+
   description: z.string().max(1000),
+
   category: Categoria,
-  eventDate: z.string().min(1),
+
+  eventDate: z.string().min(1, "Selecciona la fecha de inicio"),
+
+  endDate: z.string().min(1, "Selecciona la fecha de finalización"),
+
   minimumAge: z.coerce.number().int().min(0).max(120),
-  venueCode: z.string().min(1),
-});
+
+  venueCode: z.string().min(1, "Selecciona una sede"),
+})
+.refine(
+  (data) => new Date(data.eventDate).getTime() > Date.now(),
+  {
+    message: "La fecha de inicio debe ser futura",
+    path: ["eventDate"],
+  }
+)
+.refine(
+  (data) =>
+    new Date(data.endDate).getTime() >
+    new Date(data.eventDate).getTime(),
+  {
+    message: "La finalización debe ser posterior al inicio",
+    path: ["endDate"],
+  }
+);
 export const crear = (data: unknown) =>
   http("/api/events", EventoSchema, {
     method: "POST",
@@ -58,3 +87,7 @@ export const publicar = (code: string) =>
   http(event(code) + "/publish", EventoSchema, { method: "PATCH" });
 export const asociar = (code: string, id: number) =>
   http(event(code) + "/artists/" + id, EventoSchema, { method: "POST" });
+export const finalizar = (code: string) =>
+  http(event(code) + "/finish", EventoSchema, {
+    method: "PATCH",
+  });

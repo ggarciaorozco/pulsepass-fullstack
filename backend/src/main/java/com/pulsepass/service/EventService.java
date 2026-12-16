@@ -34,12 +34,19 @@ public class EventService {
     /** La autorizacion ADMIN la aplica SecurityConfig. */
     public EventResponse create(EventCreateRequest req) {
         String code = req.eventCode().trim();
+        if (req.endDate() == null
+                || !req.endDate().isAfter(req.eventDate())) {
+            throw new ConflictException(
+         "La fecha de finalizacion debe ser posterior a la fecha de inicio"
+            );
+        }
         if (events.findByEventCode(code).isPresent()) throw new ConflictException("El codigo de evento ya existe");
         Venue venue = venues.findByCode(req.venueCode().trim())
                 .orElseThrow(() -> new NotFoundException("Sede no encontrada"));
         if (!venue.isActive()) throw new ConflictException("La sede esta inactiva");
         Event event = Event.create(code, req.name().trim(), req.description(), req.category(),
                 req.eventDate(), req.minimumAge(), venue);
+        event.setEndDate(req.endDate());   
         if (req.streamingUrl() != null && !req.streamingUrl().isBlank()) event.setStreamingUrl(req.streamingUrl().trim());
         return EventResponse.from(events.saveAndFlush(event));
     }
@@ -78,6 +85,75 @@ public class EventService {
         event.publish();
         return EventResponse.from(events.saveAndFlush(event));
     }
+
+
+/** Finalizacion manual de un evento por un administrador. */
+    public EventResponse finish(String eventCode) {
+
+        Event event = events.findByEventCodeForUpdate(eventCode)
+            .orElseThrow(() ->
+                    new NotFoundException("Evento no encontrado"));
+
+        if (event.getStatus() != EventStatus.PUBLISHED
+                && event.getStatus() != EventStatus.SOLD_OUT) {
+            throw new ConflictException(
+            "Solo se pueden finalizar eventos publicados o agotados"
+        );
+    }
+
+        if (event.getEventDate().isAfter(LocalDateTime.now())) {
+            throw new ConflictException(
+            "No se puede finalizar un evento que aun no ha comenzado"
+        );
+    }
+
+        event.finish();
+
+        return EventResponse.from(events.saveAndFlush(event));
+    }
+
+
+/** Finaliza automaticamente los eventos que alcanzaron su fecha de cierre. */
+    public int finishExpiredEvents() {
+
+    LocalDateTime now = LocalDateTime.now();
+
+    List<Event> expiredEvents =
+            events.findByStatusInAndEndDateLessThanEqual(
+                    List.of(
+                            EventStatus.PUBLISHED,
+                            EventStatus.SOLD_OUT
+                    ),
+                    now
+            );
+
+    int finished = 0;
+
+    for (Event candidate : expiredEvents) {
+        Event event = events
+                .findByEventCodeForUpdate(candidate.getEventCode())
+                .orElse(null);
+
+        if (event == null) {
+            continue;
+        }
+
+        if ((event.getStatus() == EventStatus.PUBLISHED
+                || event.getStatus() == EventStatus.SOLD_OUT)
+                && event.getEndDate() != null
+                && !event.getEndDate().isAfter(now)) {
+
+            event.finish();
+            finished++;
+        }
+    }
+
+        events.flush();
+
+        return finished;
+    }
+
+
 
     public EventResponse addArtist(String eventCode, Long artistId) {
         Event event = events.findByEventCode(eventCode).orElseThrow(() -> new NotFoundException("Evento no encontrado"));

@@ -46,6 +46,7 @@ public class SecurityConfig {
                 .requestMatchers(HttpMethod.GET, "/api/events").hasRole("ADMIN")
                 .requestMatchers(HttpMethod.POST, "/api/events").hasRole("ADMIN")
                 .requestMatchers(HttpMethod.PATCH, "/api/events/*/publish").hasRole("ADMIN")
+                .requestMatchers(HttpMethod.PATCH, "/api/events/*/finish").hasRole("ADMIN")
                 .requestMatchers(HttpMethod.POST, "/api/events/*/artists/*").hasRole("ADMIN")
                 // STAFF o ADMIN (STAFF global: limitacion documentada del MVP)
                 .requestMatchers(HttpMethod.GET, "/api/events/*/tickets/paid").hasAnyRole("STAFF", "ADMIN")

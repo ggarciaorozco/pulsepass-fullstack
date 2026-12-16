@@ -40,6 +40,7 @@ export const EventoSchema = z
     category: Categoria,
     status: z.enum(["DRAFT", "PUBLISHED", "SOLD_OUT", "CANCELLED", "FINISHED"]),
     eventDate: z.string(),
+    endDate: z.string().nullable().default(null),
     minimumAge: z.number(),
     streamingUrl: z.string().nullable(),
     venue: SedeSchema,

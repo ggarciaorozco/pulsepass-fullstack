@@ -16,17 +16,28 @@ public record EventResponse(
         EventCategory category,
         EventStatus status,
         LocalDateTime eventDate,
+        LocalDateTime endDate,
         Integer minimumAge,
         String streamingUrl,
         VenueResponse venue,
         List<ArtistResponse> artists) {
 
     public static EventResponse from(Event e) {
-        return new EventResponse(e.getEventCode(), e.getName(), e.getDescription(), e.getCategory(),
-                e.getStatus(), e.getEventDate(), e.getMinimumAge(), e.getStreamingUrl(),
+        return new EventResponse(
+                e.getEventCode(),
+                e.getName(),
+                e.getDescription(),
+                e.getCategory(),
+                e.getStatus(),
+                e.getEventDate(),
+                e.getEndDate(),
+                e.getMinimumAge(),
+                e.getStreamingUrl(),
                 VenueResponse.from(e.getVenue()),
                 e.getArtists().stream()
                         .sorted(Comparator.comparing(Artist::getStageName))
-                        .map(ArtistResponse::from).toList());
+                        .map(ArtistResponse::from)
+                        .toList()
+        );
     }
 }

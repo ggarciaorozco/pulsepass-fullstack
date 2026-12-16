@@ -35,6 +35,9 @@ public class Event {
     @Column(name = "event_date", nullable = false)
     private LocalDateTime eventDate;
 
+    @Column(name = "end_date")
+    private LocalDateTime endDate;
+
     @Column(name = "minimum_age", nullable = false)
     private Integer minimumAge;
 
@@ -82,6 +85,17 @@ public class Event {
         this.status = EventStatus.CANCELLED;
     }
 
+    public void finish() {
+    if (this.status != EventStatus.PUBLISHED
+            && this.status != EventStatus.SOLD_OUT) {
+        throw new IllegalStateException(
+                "Solo se pueden finalizar eventos publicados o agotados"
+        );
+    }
+
+        this.status = EventStatus.FINISHED;
+    }
+
     public void addArtist(Artist artist) {
         this.artists.add(artist);
         artist.getEvents().add(this);
@@ -90,6 +104,16 @@ public class Event {
     public void setStreamingUrl(String streamingUrl) {
         this.streamingUrl = streamingUrl;
     }
+
+    public void setEndDate(LocalDateTime endDate) {
+    if (endDate == null || !endDate.isAfter(this.eventDate)) {
+        throw new IllegalArgumentException(
+                "La fecha de finalizacion debe ser posterior a la fecha de inicio"
+        );
+    }
+
+    this.endDate = endDate;
+}
 
     public Long getId() {
         return id;
@@ -117,6 +141,10 @@ public class Event {
 
     public LocalDateTime getEventDate() {
         return eventDate;
+    }
+
+    public LocalDateTime getEndDate() {
+    return endDate;
     }
 
     public Integer getMinimumAge() {

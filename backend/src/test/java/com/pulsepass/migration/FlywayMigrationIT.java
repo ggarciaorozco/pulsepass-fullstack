@@ -37,7 +37,7 @@ class FlywayMigrationIT extends IntegrationTestBase {
                 .map(migration -> migration.getVersion().getVersion())
                 .toList();
 
-        assertEquals(List.of("1", "2", "3", "4", "5"), versions);
+        assertEquals(List.of("1", "2", "3", "4", "5","6"), versions);
         for (MigrationInfo migration : applied) {
             assertEquals(MigrationState.SUCCESS, migration.getState());
         }
