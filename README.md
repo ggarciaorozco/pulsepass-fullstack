@@ -8,15 +8,22 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-7-3178C6)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-18-4169E1)
 ![Docker](https://img.shields.io/badge/Docker-Compose-2496ED)
+![Backend Tests](https://img.shields.io/badge/Backend_Tests-64%2F64-success)
+![Frontend Tests](https://img.shields.io/badge/Frontend_Tests-8%2F8-success)
+![Functional Tests](https://img.shields.io/badge/Functional_Checks-19%2F19-success)
+![Build](https://img.shields.io/badge/Build-Passing-success)
 
 PulsePass is a full-stack web application for event discovery, digital ticket acquisition, event administration, and access control. It integrates a Spring Boot REST API, a responsive React frontend, and a PostgreSQL database using a layered architecture.
 
-Developed as an academic and professional portfolio project at Universidad del Magdalena, Colombia, PulsePass demonstrates end-to-end application development, transactional business logic, role-based security, automated testing, and local deployment.
+Developed as an academic and professional portfolio project at Universidad del Magdalena, Colombia, PulsePass demonstrates end-to-end application development, transactional business logic, role-based security, automated testing, and reproducible local installation.
+
+The platform provides dedicated experiences for customers, event administrators, and access control staff, covering the complete workflow from event publication to digital ticket validation.
 
 ![PulsePass homepage](screenshots/01-home.png)
 
 ## Table of Contents
 
+- [Project Highlights](#project-highlights)
 - [Key Features](#key-features)
 - [User Roles](#user-roles)
 - [Application Screenshots](#application-screenshots)
@@ -25,50 +32,103 @@ Developed as an academic and professional portfolio project at Universidad del M
 - [Business Logic](#business-logic)
 - [Project Structure](#project-structure)
 - [Getting Started](#getting-started)
+- [Demo Account Setup](#demo-account-setup)
 - [Database Migrations](#database-migrations)
 - [Testing and Validation](#testing-and-validation)
 - [Security](#security)
+- [Technical Skills Demonstrated](#technical-skills-demonstrated)
 - [Limitations and Roadmap](#limitations-and-roadmap)
+- [Project Status](#project-status)
 - [Author and Credits](#author-and-credits)
+
+## Project Highlights
+
+| Metric | Result |
+| --- | --- |
+| Automated backend tests | 64 passed |
+| Automated frontend tests | 8 passed |
+| Total automated tests | 72 passed |
+| Manual functional checks | 19 passed |
+| Database migrations | 6 successful |
+| Authenticated user roles | 3 |
+| Ticket types | 4 |
+| Event categories | 6 |
+| Application screenshots | 17 |
+| Clean installation verification | Completed |
+| Concurrent ticket validation | Verified |
+| Production frontend build | Successful |
 
 ## Key Features
 
 ### Event Discovery
 
-- Responsive event catalog with search, category filters, sorting, and upcoming-event filtering.
-- Event details, artist profiles, and venue information.
-- Event imagery and optional streaming links.
+- Responsive event catalog.
+- Search by event name and related information.
+- Category-based filtering.
+- Event sorting and upcoming-event filtering.
+- Detailed event information.
+- Artist profiles and artist-related events.
+- Venue information.
+- Event imagery based on event categories.
+- Optional streaming links.
+- Responsive navigation for desktop and mobile devices.
 
-### User Management
+### Authentication and User Management
 
-- User registration and authentication.
-- JWT-based session management.
-- Role-based access control.
-- Personal user profiles.
+- User registration.
+- Authentication using email or username.
+- JWT-based authentication.
 - Secure password hashing.
-- Responsive authentication forms.
+- Role-based access control.
+- Protected frontend routes.
+- Protected backend endpoints.
+- Personal account information.
+- Session expiration handling.
+- Session cleanup during logout.
+- Form validation and error feedback.
 
 ### Digital Ticketing
 
-- Simulated ticket acquisition with General, VIP, Backstage, and Student ticket types.
-- Personal ticket history and status filtering.
+- Simulated ticket acquisition.
+- General, VIP, Backstage, and Student ticket types.
+- Server-side ticket pricing.
+- Unique ticket identifiers.
+- Personal ticket history.
+- Ticket status filtering.
 - Digital tickets with QR codes for paid entries.
-- Print-friendly ticket layout and PDF export through the browser print dialog.
+- Print-friendly ticket layouts.
+- PDF export through the browser print dialog.
 - Ticket cancellation subject to business rules.
+- Prevention of purchases for unavailable or past events.
 
-### Administration
+### Event Administration
 
-- Event dashboard with status and category distributions.
+- Administrative event dashboard.
+- Event statistics.
+- Event category and status distributions.
+- Event search and filtering.
 - Event creation with start and end dates.
-- Event publication and artist association.
-- Manual and scheduled event finalization.
+- Venue selection.
+- Artist association.
+- Event publication.
+- Manual event finalization.
+- Scheduled event finalization.
+- Access to event attendance information.
 
-### Access Control
+### Staff Operations
 
-- Staff dashboard with ticket counts, simulated revenue, and attendance progress.
-- Camera-based QR scanning and manual ticket code lookup.
-- Explicit confirmation before marking a ticket as used.
-- Transactional validation with pessimistic locking to prevent duplicate admission.
+- Dedicated staff dashboard.
+- Consultation of paid and used tickets.
+- Ticket search by code or customer email.
+- Ticket type and status filters.
+- Attendance statistics.
+- Simulated revenue calculations.
+- Attendance progress indicators.
+- Camera-based QR code scanning.
+- Manual ticket code lookup.
+- Explicit confirmation before validating admission.
+- Prevention of repeated ticket usage.
+- Transactional ticket validation using pessimistic locking.
 
 ## User Roles
 
@@ -79,16 +139,22 @@ Developed as an academic and professional portfolio project at Universidad del M
 | STAFF | Consult paid and used tickets, monitor attendance, and validate admission. |
 | ADMIN | Create, publish, manage, and finalize events; access staff operations. |
 
+Newly registered accounts receive the USER role by default.
+
+Administrative and staff permissions are provisioned separately in controlled local environments.
+
+Authorization is enforced by the backend. Frontend route protection provides an additional user interface restriction but is not treated as the primary security boundary.
+
 ## Application Screenshots
 
 ### Event Discovery
 
-| Event Catalog | Event Details |
+| Event catalog | Event details |
 | --- | --- |
 | ![Event catalog](screenshots/02-events-catalog.png) | ![Event details](screenshots/03-event-details.png) |
 
 <details>
-<summary>Artist Directory</summary>
+<summary>Artist directory</summary>
 
 ![Artist directory](screenshots/04-artists.png)
 
@@ -96,12 +162,12 @@ Developed as an academic and professional portfolio project at Universidad del M
 
 ### Authentication and Account
 
-| Sign In | Registration |
+| Sign in | Registration |
 | --- | --- |
 | ![Sign in](screenshots/05-login.png) | ![Registration](screenshots/06-register.png) |
 
 <details>
-<summary>User Profile</summary>
+<summary>User profile</summary>
 
 ![User profile](screenshots/07-user-profile.png)
 
@@ -109,12 +175,12 @@ Developed as an academic and professional portfolio project at Universidad del M
 
 ### Digital Ticketing
 
-| Ticket Acquisition | Digital Ticket |
+| Ticket acquisition | Digital ticket |
 | --- | --- |
 | ![Ticket acquisition](screenshots/08-ticket-purchase.png) | ![Digital ticket](screenshots/09-digital-ticket.png) |
 
 <details>
-<summary>Personal Ticket History</summary>
+<summary>Personal ticket history</summary>
 
 ![Personal tickets](screenshots/10-my-tickets.png)
 
@@ -125,13 +191,9 @@ Developed as an academic and professional portfolio project at Universidad del M
 ![Administration dashboard](screenshots/11-admin-dashboard.png)
 
 <details>
-<summary>Event Creation and Management</summary>
-
-#### Create Event
+<summary>Event creation and management</summary>
 
 ![Create event](screenshots/12-create-event.png)
-
-#### Manage Event
 
 ![Manage event](screenshots/13-event-management.png)
 
@@ -141,17 +203,13 @@ Developed as an academic and professional portfolio project at Universidad del M
 
 ![Staff dashboard](screenshots/14-staff-dashboard.png)
 
-| QR Validation | Access Granted |
+| QR validation | Access granted |
 | --- | --- |
 | ![QR validation](screenshots/15-qr-validation.png) | ![Access granted](screenshots/16-access-granted.png) |
 
 ### Responsive Design
 
-PulsePass provides a responsive interface designed for desktop and mobile devices.
-
-<p align="center">
-    <img src="screenshots/17-mobile-view.png" alt="PulsePass mobile homepage" width="320">
-</p>
+<img src="screenshots/17-mobile-view.png" alt="PulsePass mobile homepage" width="320">
 
 ## Technology Stack
 
@@ -159,17 +217,59 @@ PulsePass provides a responsive interface designed for desktop and mobile device
 | --- | --- |
 | Backend | Java 21, Spring Boot 4.1.1, Spring MVC, Spring Security, Spring Data JPA, Hibernate, Maven |
 | Frontend | React 19, TypeScript 7, Vite 8, Tailwind CSS 4, React Router 8 |
-| State and Forms | TanStack Query 5, React Hook Form 7, Zod 4 |
-| Digital Tickets | qrcode.react, @zxing/browser |
-| Database | PostgreSQL 18, Flyway |
-| Testing | JUnit, Spring Boot Test, Testcontainers, Vitest, React Testing Library |
-| Infrastructure | Docker, Docker Compose, Git, GitHub |
-| Security Tooling | Gitleaks, OWASP Dependency-Check, npm audit |
+| State management | TanStack Query 5 |
+| Form management | React Hook Form 7, Zod 4 |
+| Digital tickets | qrcode.react |
+| QR scanning | @zxing/browser |
+| Database | PostgreSQL 18.6 |
+| Database migrations | Flyway |
+| Backend testing | JUnit, Spring Boot Test, Testcontainers |
+| Frontend testing | Vitest, React Testing Library |
+| Infrastructure | Docker, Docker Compose |
+| Version control | Git, GitHub |
+| Security tooling | Gitleaks, OWASP Dependency-Check, npm audit |
 | Typography | Inter, Space Grotesk via Fontsource |
+
+### Backend
+
+The backend provides a REST API implemented with Spring Boot and Java.
+
+Its responsibilities include:
+
+- Authentication and authorization.
+- HTTP request processing.
+- Business rule enforcement.
+- Transaction management.
+- Event lifecycle management.
+- Ticket acquisition and validation.
+- Relational data persistence.
+- Scheduled background operations.
+
+### Frontend
+
+The frontend is a responsive single-page application built with React and TypeScript.
+
+Its responsibilities include:
+
+- User interface rendering.
+- Client-side routing.
+- API integration.
+- Authentication state management.
+- Form validation.
+- Server-state caching.
+- Digital ticket rendering.
+- Camera-based QR code scanning.
+- Administrative and staff dashboards.
+
+### Database
+
+PostgreSQL provides relational persistence for users, profiles, events, artists, venues, and tickets.
+
+Flyway manages versioned database migrations, allowing the application to initialize a new database without manually creating its schema.
 
 ## System Architecture
 
-PulsePass follows a layered architecture that separates presentation, security, business logic, and data persistence.
+PulsePass follows a layered architecture that separates presentation, security, business logic, and persistence.
 
 ```mermaid
 flowchart TD
@@ -187,89 +287,208 @@ flowchart TD
 
 | Component | Responsibility |
 | --- | --- |
-| Frontend | User interface, navigation, form validation, and API integration |
-| Security | Authentication, JWT processing, and role-based authorization |
-| Controllers | REST API endpoints and HTTP request handling |
-| Services | Business logic, validation, and transaction management |
-| Repositories | Database access and persistence |
-| PostgreSQL | Relational data storage |
-| Flyway | Database schema versioning and migrations |
-| Scheduler | Automatic event lifecycle management |
+| Frontend | Presentation, navigation, form validation, and API integration. |
+| Security | Authentication, JWT processing, and authorization. |
+| Controllers | REST endpoints and HTTP request handling. |
+| Services | Business logic and transaction boundaries. |
+| Repositories | Database queries and persistence operations. |
+| Domain entities | Representation of business objects and relationships. |
+| DTOs | Data transfer between API clients and application layers. |
+| Database | Relational data storage and integrity constraints. |
+| Flyway | Database schema versioning. |
+| Scheduler | Automatic finalization of eligible expired events. |
 
-The frontend handles presentation, routing, form validation, and API integration.
+The Vite development server proxies API requests to the Spring Boot backend.
 
-Spring Security processes authentication and authorization before protected controller operations. Services implement business rules and transaction boundaries, while repositories manage persistence.
+This development configuration simplifies local integration but does not replace a production reverse proxy or production deployment configuration.
 
-Flyway versions the database schema and applies pending migrations during backend startup.
+### Authentication Flow
 
-The Vite development server proxies API requests to the Spring Boot backend. This development configuration is not a production reverse proxy.
+```mermaid
+sequenceDiagram
+    participant U as User
+    participant F as React Frontend
+    participant B as Spring Boot API
+    participant D as PostgreSQL
+
+    U->>F: Enter credentials
+    F->>B: POST /api/auth/login
+    B->>D: Retrieve user information
+    D-->>B: User and password hash
+    B->>B: Verify credentials
+    B-->>F: JWT and expiration
+    F->>B: GET /api/auth/me
+    B-->>F: User information and roles
+    F-->>U: Authenticated application
+```
+
+Protected requests include the JWT in the authorization header.
+
+The backend validates authentication and permissions before executing protected operations.
 
 ## Business Logic
 
+### Event Categories
+
+The application supports six event categories.
+
+| Category | Description |
+| --- | --- |
+| MUSIC | Concerts and music festivals. |
+| SPORTS | Sports competitions and related events. |
+| TECHNOLOGY | Technology conferences and exhibitions. |
+| EDUCATION | Educational activities and conferences. |
+| CULTURE | Cultural events and exhibitions. |
+| ENTERTAINMENT | General entertainment activities. |
+
 ### Event Lifecycle
+
+The event domain supports the following statuses:
+
+- DRAFT
+- PUBLISHED
+- SOLD_OUT
+- CANCELLED
+- FINISHED
 
 ```mermaid
 flowchart LR
-    A[DRAFT] -->|Publish future event| B[PUBLISHED]
+    A[DRAFT] -->|Publish| B[PUBLISHED]
     B -->|Manual or scheduled finalization| C[FINISHED]
     D[SOLD_OUT] -->|Manual or scheduled finalization| C
 ```
 
-The domain also defines SOLD_OUT and CANCELLED states. The diagram focuses on publication and finalization rather than implying that every possible state transition is exposed in the user interface.
+The diagram represents the implemented publication and finalization workflow.
 
-New events require an end date later than their start date.
+Additional domain statuses exist, although not every possible transition is exposed through the current administrative interface.
 
-Administrators can finalize published or sold-out events after their start time.
+### Event Business Rules
 
-A scheduled task checks expired events approximately every minute while the backend is running.
+- New events are created with the DRAFT status.
+- Event creation requires a future start date.
+- The end date must be later than the start date.
+- Events are associated with a venue.
+- Administrators can associate artists with events.
+- Published future events are available for ticket acquisition.
+- Events can be finalized manually after their start time.
+- Published and sold-out events with an expired end date can be finalized automatically.
+- Legacy events without an end date are not automatically finalized.
+- Finished and cancelled events are not available for new ticket purchases.
 
-Legacy events without an end date are excluded from automatic finalization.
+### Automatic Event Finalization
 
-### Ticket Acquisition and Validation
+The backend includes a scheduled event lifecycle process.
+
+The scheduler periodically checks for eligible events whose end date has passed.
 
 ```mermaid
-sequenceDiagram
-    actor U as User
-    participant API as Spring Boot API
-    participant DB as PostgreSQL
-    actor S as Staff
-
-    U->>API: Request ticket
-    API->>DB: Lock event and check eligibility and capacity
-    API->>DB: Persist simulated PAID ticket
-    API-->>U: Ticket code and details
-
-    S->>API: Look up ticket code
-    API-->>S: Ticket information
-    S->>API: Confirm admission
-    API->>DB: Lock ticket and check status and event
-
-    alt Valid paid ticket
-        API->>DB: Update status to USED
-        API-->>S: Access granted
-    else Invalid or previously used ticket
-        API-->>S: Reject validation
-    end
+flowchart TD
+    A[Scheduled execution] --> B[Find expired events]
+    B --> C{Published or sold out?}
+    C -->|Yes| D[Lock and verify event]
+    C -->|No| E[Ignore event]
+    D --> F{End date reached?}
+    F -->|Yes| G[Set status to FINISHED]
+    F -->|No| E
+    G --> H[Persist changes]
 ```
 
-Ticket acquisition checks event publication, start date, user eligibility, and capacity.
+The scheduler runs while the backend application is active.
 
-The application assigns ticket prices through backend business logic. No external payment is processed.
+### Ticket Types
 
-QR codes contain ticket identifiers rather than personal information.
+| Type | Description |
+| --- | --- |
+| GENERAL | Standard event admission. |
+| VIP | Premium admission category. |
+| BACKSTAGE | Backstage admission category. |
+| STUDENT | Student ticket category. |
 
-Validation requires an authorized staff or administrator account. The backend checks ticket status, event status, and the configured event end date.
+Ticket prices are determined by backend pricing rules.
 
-Pessimistic database locking protects ticket state transitions. A concurrency integration test verifies that two simultaneous validation requests cannot both succeed for the same ticket.
+The current application simulates ticket purchases and does not process real financial transactions.
 
 ### Ticket Statuses
 
 | Status | Description |
 | --- | --- |
-| RESERVED | Ticket reserved but not marked as paid |
-| PAID | Ticket eligible for admission, subject to validation rules |
-| USED | Ticket successfully validated for admission |
-| CANCELLED | Ticket cancelled and unavailable for admission |
+| RESERVED | Reserved ticket. |
+| PAID | Ticket available for admission, subject to validation rules. |
+| USED | Ticket already validated. |
+| CANCELLED | Ticket no longer valid for admission. |
+
+The simulated acquisition workflow creates tickets with the PAID status.
+
+### Ticket Acquisition Rules
+
+Before creating a ticket, the backend verifies:
+
+- The requesting user is authorized.
+- The user account is active.
+- The event exists.
+- The event is published.
+- The event has not started.
+- The user satisfies the minimum age requirement.
+- The venue has available capacity.
+- The requested ticket type is supported.
+
+Ticket acquisition uses transactional business logic and event-level locking to coordinate capacity checks.
+
+### Digital Ticket Validation
+
+Digital tickets contain a QR code representing the unique ticket identifier.
+
+The QR code does not contain the customer's personal information.
+
+Staff members can scan the QR code or manually enter the ticket identifier.
+
+```mermaid
+sequenceDiagram
+    participant S as Staff
+    participant F as Frontend
+    participant A as REST API
+    participant D as PostgreSQL
+
+    S->>F: Scan QR or enter ticket code
+    F->>A: Request ticket information
+    A->>D: Find ticket
+    D-->>A: Ticket information
+    A-->>F: Ticket details and status
+    S->>F: Confirm admission
+    F->>A: Request ticket validation
+    A->>D: Lock ticket and verify status
+
+    alt Eligible ticket
+        A->>D: Update status to USED
+        A-->>F: Validation successful
+        F-->>S: Access granted
+    else Invalid or previously used ticket
+        A-->>F: Validation rejected
+        F-->>S: Access denied
+    end
+```
+
+Validation requires an eligible ticket and event.
+
+The backend rejects tickets that have already been used, cancelled, or are otherwise unavailable for admission.
+
+### Concurrency Control
+
+Ticket validation uses pessimistic database locking within a transaction.
+
+This prevents two concurrent validation requests from successfully using the same ticket in the tested scenario.
+
+An automated concurrency integration test submits two simultaneous validation requests for the same ticket.
+
+The expected and verified outcome is:
+
+| Operation | Result |
+| --- | --- |
+| First successful validation | Access granted |
+| Competing validation | Rejected |
+| Final ticket status | USED |
+
+The same ticket-locking mechanism is also used during cancellation operations.
 
 ## Project Structure
 
@@ -279,26 +498,38 @@ pulsepass-fullstack/
 |-- backend/
 |   |-- src/
 |   |   |-- main/
-|   |   |   |-- java/
-|   |   |   `-- resources/
-|   |   |       `-- db/migration/
-|   |   `-- test/
+|   |   |   |-- java/com/pulsepass/
+|   |   |   |-- resources/
+|   |   |       |-- application.yaml
+|   |   |       |-- db/migration/
+|   |   |
+|   |   |-- test/
+|   |       |-- java/
+|   |       |-- resources/
+|   |
 |   |-- pom.xml
 |   |-- mvnw
-|   `-- mvnw.cmd
+|   |-- mvnw.cmd
 |
 |-- frontend/
 |   |-- public/
+|   |   |-- images/
+|   |
 |   |-- src/
 |   |   |-- api/
 |   |   |-- componentes/
 |   |   |-- funcionalidades/
 |   |   |-- layouts/
 |   |   |-- lib/
-|   |   `-- pages/
+|   |   |-- paginas/
+|   |   |-- test/
+|   |   |-- main.tsx
+|   |   |-- router.tsx
+|   |   |-- index.css
+|   |
 |   |-- package.json
 |   |-- package-lock.json
-|   `-- vite.config.ts
+|   |-- vite.config.ts
 |
 |-- screenshots/
 |-- compose.yaml
@@ -306,40 +537,60 @@ pulsepass-fullstack/
 |-- iniciar-pulsepass.bat
 |-- .gitignore
 |-- .gitleaksignore
-`-- README.md
+|-- README.md
 ```
+
+Generated files, installed dependencies, build outputs, and private configuration files are excluded from version control.
 
 ## Getting Started
 
 ### Prerequisites
 
-Make sure the following tools are installed:
+The following tools are required for local development:
 
-- Java Development Kit 21.
-- Node.js and npm compatible with Vite 8.
-- Docker Desktop with Docker Compose.
 - Git.
-- Python 3 or another secure Base64 key generator.
+- Java Development Kit 21.
+- Node.js compatible with Vite 8.
+- npm.
+- Docker Desktop with Docker Compose.
+- A modern web browser.
 - Windows for the provided automated startup script.
 
-Verify that your Node.js version meets the frontend dependency requirements.
+The Maven Wrapper is included in the backend, so a separate Maven installation is not required.
+
+Verify the installed tools:
+
+```powershell
+git --version
+java -version
+node --version
+npm --version
+docker --version
+docker compose version
+```
 
 ### 1. Clone the Repository
 
-```bash
+```powershell
 git clone https://github.com/ggarciaorozco/pulsepass-fullstack.git
 cd pulsepass-fullstack
 ```
 
 ### 2. Configure Local Credentials
 
-In Windows Command Prompt (CMD), copy the example configuration file:
+Create a private configuration file using the provided example:
 
-```cmd
-copy config-local.example.bat config-local.bat
+```powershell
+Copy-Item config-local.example.bat config-local.bat
 ```
 
-Open `config-local.bat` and configure your own credentials:
+Open the configuration file:
+
+```powershell
+notepad config-local.bat
+```
+
+Configure the following environment variables:
 
 ```bat
 @echo off
@@ -350,95 +601,119 @@ set "DB_PASSWORD=YOUR_DATABASE_PASSWORD"
 set "PULSEPASS_JWT_SECRET_BASE64=YOUR_BASE64_SECRET"
 ```
 
-Generate a cryptographically random Base64 JWT secret locally:
+Replace the placeholder values with your own database password and Base64-encoded JWT signing secret.
 
-```bash
-python -c "import secrets,base64; print(base64.b64encode(secrets.token_bytes(48)).decode())"
+If Python is installed, secure random values can be generated using:
+
+```powershell
+python -c "import secrets; print(secrets.token_hex(24))"
 ```
 
-Replace both placeholders with your own local credentials.
+```powershell
+python -c "import secrets, base64; print(base64.b64encode(secrets.token_bytes(48)).decode())"
+```
 
-Keep the generated secret private. The local configuration file is excluded from Git.
+The first command generates a random database password.
 
-Never commit passwords, JWT secrets, API keys, or other sensitive credentials to version control.
+The second command generates a random Base64-encoded JWT signing secret.
+
+Never commit or share the generated credentials.
+
+The `config-local.bat` file is excluded from Git.
+
+Verify this using:
+
+```powershell
+git check-ignore -v config-local.bat
+```
 
 ### Environment Variables
 
-| Variable | Purpose |
+| Variable | Description |
 | --- | --- |
-| DB_URL | PostgreSQL JDBC connection URL |
-| DB_USERNAME | Database username |
-| DB_PASSWORD | Local database password |
-| PULSEPASS_JWT_SECRET_BASE64 | Base64-encoded JWT signing secret |
-| DB_SHOW_SQL | Optional SQL logging flag; defaults to false |
+| DB_URL | PostgreSQL JDBC connection URL. |
+| DB_USERNAME | PostgreSQL database username. |
+| DB_PASSWORD | PostgreSQL database password. |
+| PULSEPASS_JWT_SECRET_BASE64 | Base64-encoded JWT signing secret. |
+| DB_SHOW_SQL | Optional SQL logging configuration; disabled by default. |
 
-### 3. Automated Startup on Windows
+The database password and JWT signing secret must be provided through the environment.
 
-Start Docker Desktop and wait for the Docker engine to become available.
+### 3. Automated Startup
 
-From the repository root in Windows CMD:
+Make sure Docker Desktop is running.
 
-```cmd
-iniciar-pulsepass.bat
+From the root directory, execute:
+
+```powershell
+.\iniciar-pulsepass.bat
 ```
 
-The startup script is designed to:
+The startup script:
 
-1. Check Docker availability.
-2. Create or start the PostgreSQL container.
-3. Wait for database readiness.
-4. Install missing frontend dependencies.
-5. Start the Spring Boot backend.
-6. Start the React frontend.
-7. Open the application in the browser.
+1. Loads the private local configuration.
+2. Verifies Docker availability.
+3. Creates or starts the PostgreSQL container.
+4. Waits for PostgreSQL to become available.
+5. Installs frontend dependencies when necessary.
+6. Starts the Spring Boot backend.
+7. Starts the React development server.
+8. Opens the application in the browser.
 
-Wait for both application servers to finish starting.
+During the first startup, dependency installation and compilation may take additional time.
 
-### 4. Access the Application
+Wait until both the backend and frontend are ready.
+
+### Local Service Addresses
 
 | Service | Address |
 | --- | --- |
 | Frontend | http://localhost:5173 |
-| REST API Server | http://localhost:8080 |
+| Backend | http://localhost:8080 |
 | PostgreSQL | localhost:5432 |
 
-### Manual Startup
+Open the frontend:
 
-The backend and frontend can also be started independently.
+```text
+http://localhost:5173
+```
+
+### 4. Manual Startup
+
+The application can also be started manually.
 
 #### Start PostgreSQL
 
-From the repository root in Windows CMD:
+Open Command Prompt from the project root:
 
-```cmd
+```bat
 call config-local.bat
 docker compose up -d
 ```
 
-Wait for PostgreSQL to become available.
+Verify the database container:
 
-You can check the database readiness using:
-
-```cmd
-docker exec pulsepass-db pg_isready -U postgres -d pulsepass
+```bat
+docker ps
 ```
 
 #### Start the Backend
 
-In the same terminal:
+From Command Prompt in the project root:
 
-```cmd
+```bat
+call config-local.bat
 cd backend
 mvnw.cmd spring-boot:run
 ```
 
-Flyway automatically applies pending database migrations.
+Flyway automatically applies pending database migrations during backend startup.
 
 #### Start the Frontend
 
-Open a separate CMD terminal in the repository root:
+Open a separate terminal from the project root:
 
-```cmd
+```powershell
 cd frontend
 npm ci
 npm run dev
@@ -446,187 +721,578 @@ npm run dev
 
 Open the application at:
 
+```text
 http://localhost:5173
+```
 
-### Setup Notes
+### 5. Stop the Application
 
-- The default ports must be available before starting the application.
-- A native PostgreSQL service may conflict with Docker on port 5432.
-- The Docker Compose configuration is intended for local development.
-- Do not expose the database port to untrusted networks.
-- An existing PostgreSQL volume retains its original database credentials.
-- Changing the environment file does not reset an existing database password.
-- Do not delete existing database volumes to resolve credential or port conflicts.
-- Administrative and staff accounts require separate local provisioning.
-- Public registration is intended for ordinary users.
-- If the backend port changes, update the Vite development proxy accordingly.
-- Camera scanning requires browser permission and a secure context, such as localhost or HTTPS.
+Stop the frontend and backend processes using `Ctrl + C` in their respective terminals.
+
+To stop the PostgreSQL container without deleting its data:
+
+```powershell
+docker stop pulsepass-db
+```
+
+The PostgreSQL volume preserves database information between container restarts.
+
+Do not remove the database volume unless you intentionally want to delete the stored data.
+
+### Troubleshooting
+
+#### PostgreSQL Port Conflict
+
+PulsePass uses PostgreSQL port 5432 by default.
+
+If another PostgreSQL installation is using the same port, identify the listening process:
+
+```powershell
+Get-NetTCPConnection -State Listen |
+    Where-Object { $_.LocalPort -eq 5432 } |
+    Select-Object LocalAddress, LocalPort, OwningProcess
+```
+
+Resolve the port conflict before starting the application.
+
+#### Backend Connection Errors
+
+If the frontend reports an API connection error, verify that the Spring Boot backend is running on port 8080.
+
+```powershell
+Test-NetConnection localhost -Port 8080
+```
+
+#### Database Authentication Errors
+
+Verify that the database credentials match the credentials used when the PostgreSQL volume was initialized.
+
+Changing the password in `config-local.bat` does not automatically change the password of an existing PostgreSQL database.
+
+#### Existing Containers
+
+The startup script uses the container name `pulsepass-db`.
+
+When testing multiple copies of the project, ensure that each environment uses an independent database volume and that existing containers do not conflict.
+
+Do not delete existing containers or volumes without verifying their contents.
+
+#### Empty Event Catalog
+
+A fresh database contains initial artists and venues but no published events.
+
+An empty event catalog is expected until an administrator creates and publishes an event.
+
+#### QR Camera Access
+
+Camera-based QR scanning requires browser permission and a secure browser context.
+
+Localhost is generally supported for local development.
+
+If camera access is unavailable, staff members can use manual ticket code lookup.
+
+## Demo Account Setup
+
+A fresh installation includes:
+
+- Five artists.
+- Three venues.
+- No predefined users.
+- No predefined events.
+- No predefined tickets.
+
+This ensures that the application can be initialized without distributing privileged accounts or default passwords.
+
+### 1. Register Demo Accounts
+
+Open the application and register three accounts using the registration form.
+
+| Username | Email | Intended role |
+| --- | --- | --- |
+| demo_user | demo.user@example.com | USER |
+| demo_admin | demo.admin@example.com | ADMIN |
+| demo_staff | demo.staff@example.com | STAFF |
+
+Use fictional personal information and choose your own passwords that satisfy the registration requirements.
+
+All newly registered accounts receive the USER role by default.
+
+### 2. Provision Administrative Roles
+
+The following operations are intended exclusively for controlled local development and demonstration environments.
+
+Before assigning roles, verify that the PostgreSQL container belongs to the intended local installation:
+
+```powershell
+docker inspect pulsepass-db --format '{{json .Mounts}}'
+```
+
+Assign the ADMIN role:
+
+```powershell
+docker exec pulsepass-db psql -U postgres -d pulsepass -c "UPDATE users SET role = 'ADMIN' WHERE username = 'demo_admin' AND email = 'demo.admin@example.com';"
+```
+
+Assign the STAFF role:
+
+```powershell
+docker exec pulsepass-db psql -U postgres -d pulsepass -c "UPDATE users SET role = 'STAFF' WHERE username = 'demo_staff' AND email = 'demo.staff@example.com';"
+```
+
+Verify the assigned roles:
+
+```powershell
+docker exec pulsepass-db psql -U postgres -d pulsepass -c "SELECT username, role FROM users ORDER BY id;"
+```
+
+Expected demo account roles:
+
+| Username | Role |
+| --- | --- |
+| demo_user | USER |
+| demo_admin | ADMIN |
+| demo_staff | STAFF |
+
+Sign out and sign in again to obtain an updated JWT.
+
+Direct SQL role provisioning is not exposed through the public application interface.
+
+Production role management would require a dedicated and secured administrative process.
+
+### 3. Create a Demo Event
+
+Sign in using the ADMIN account.
+
+Open the administrative dashboard and create an event.
+
+Example event information:
+
+| Field | Example |
+| --- | --- |
+| Event code | DEMO-FEST |
+| Event name | PulsePass Music Festival |
+| Category | MUSIC |
+| Description | A live music festival featuring local artists and entertainment. |
+| Start date | Select a future date and time. |
+| End date | Select a date and time after the start date. |
+| Minimum age | 18 |
+| Venue | Select an available venue. |
+
+After creating the event:
+
+1. Associate one or more artists.
+2. Publish the event.
+3. Verify that it appears in the public event catalog.
+
+### 4. Acquire Digital Tickets
+
+Sign out of the ADMIN account and sign in as USER.
+
+1. Open the published event.
+2. Select a ticket type.
+3. Complete the simulated purchase.
+4. Open the digital ticket.
+5. Verify that the QR code is displayed.
+6. Open the personal ticket history.
+
+No real payment is required or processed.
+
+### 5. Validate Event Admission
+
+Sign out of the USER account and sign in as STAFF.
+
+1. Open the staff dashboard.
+2. Search for the event using its event code.
+3. Review the paid tickets.
+4. Open the QR validation interface.
+5. Scan a digital ticket or enter its code manually.
+6. Review the ticket information.
+7. Confirm admission.
+8. Verify that the ticket status changes to USED.
+9. Attempt to validate the same ticket again.
+10. Verify that the repeated validation is rejected.
+
+The staff dashboard displays updated attendance information.
 
 ## Database Migrations
 
-PulsePass uses PostgreSQL as its relational database management system.
+Flyway manages the database schema and initial reference data.
 
-Spring Data JPA and Hibernate provide database access and object-relational mapping.
+The migrations are located in:
 
-Flyway applies versioned migrations during backend startup. Hibernate validates the database schema against the entity mappings.
+```text
+backend/src/main/resources/db/migration/
+```
 
 | Version | Description |
 | --- | --- |
-| V1 | Initial relational database schema |
-| V2 | Initial artist records |
-| V3 | Event streaming URL support |
-| V4 | User authentication and role management |
-| V5 | Initial venue records |
-| V6 | Event end date and date consistency constraint |
+| V1 | Create schema. |
+| V2 | Insert initial artists. |
+| V3 | Add streaming URL to event. |
+| V4 | Add authentication to users. |
+| V5 | Insert initial venues. |
+| V6 | Add event end date. |
 
-The sixth migration preserves existing event records by allowing legacy end dates to remain null.
+The migrations are applied automatically when the backend starts.
+
+### Verify Applied Migrations
+
+```powershell
+docker exec pulsepass-db psql -U postgres -d pulsepass -c "SELECT version, description, success FROM flyway_schema_history ORDER BY installed_rank;"
+```
+
+A successfully initialized database should contain six successful migration records.
+
+### Data Integrity
+
+The database schema includes constraints for:
+
+- Unique event identifiers.
+- Unique ticket identifiers.
+- Unique usernames.
+- Unique email addresses.
+- Unique venue identifiers.
+- Positive venue capacity.
+- Non-negative ticket prices.
+- Valid user roles.
+- Valid event end dates.
+
+These constraints complement application-level validation and help preserve relational data integrity.
 
 ## Testing and Validation
 
-### Automated Testing Results
+PulsePass includes automated backend and frontend tests, together with manual functional verification.
 
-Latest reported local verification results:
+### Test Summary
 
-| Check | Result |
-| --- | --- |
-| Backend Automated Tests | 64 passed |
-| Frontend Automated Tests | 8 passed |
-| Total Automated Tests | 72 passed |
-| Frontend Production Build | Successful |
-| Concurrent Ticket Validation | One successful admission, one rejected request |
-| Database Migrations | 6 applied |
-| Gitleaks Repository History Scan | No unignored findings |
-| OWASP Dependency-Check | No vulnerabilities reported in the final cached-data scan |
+| Test category | Passed | Failed |
+| --- | ---: | ---: |
+| Backend automated tests | 64 | 0 |
+| Frontend automated tests | 8 | 0 |
+| Total automated tests | 72 | 0 |
+| Manual functional checks | 19 | 0 |
 
-### Backend Tests
+The automated test suite was successfully executed from a clean clone on December 17, 2026.
 
-The backend testing suite uses:
+### Backend Testing
 
-- JUnit.
-- Spring Boot Test.
-- Testcontainers.
-- Maven Surefire.
-- PostgreSQL test containers.
+The backend uses JUnit, Spring Boot Test, and Testcontainers.
 
-Start Docker Desktop and run the following commands from the repository root in CMD:
+Run the backend test suite:
 
-```cmd
+```powershell
 cd backend
-mvnw.cmd clean test
+.\mvnw.cmd clean test
 ```
 
-The suite includes:
+Docker Desktop must be running because integration tests use a temporary PostgreSQL container.
 
-- Repository integration tests.
-- Service integration tests.
+Expected result:
+
+```text
+Tests run: 64, Failures: 0, Errors: 0, Skipped: 0
+
+BUILD SUCCESS
+```
+
+### Backend Test Distribution
+
+| Test class | Tests |
+| --- | ---: |
+| FlywayMigrationIT | 4 |
+| PulsepassApplicationTests | 1 |
+| EventArtistIT | 3 |
+| EventRepositoryIT | 8 |
+| EventSearchIT | 4 |
+| TicketRepositoryIT | 10 |
+| UserProfileIT | 5 |
+| VenuePersistenceTest | 4 |
+| EventLifecycleIT | 12 |
+| TicketConcurrencyIT | 1 |
+| TicketServiceIT | 12 |
+| Total | 64 |
+
+### Backend Test Coverage Areas
+
+- Application context initialization.
 - Database migration verification.
-- Event lifecycle validation.
+- Event persistence.
+- Artist and event relationships.
+- Event searching.
+- User and profile persistence.
+- Database uniqueness constraints.
+- Venue capacity constraints.
+- Ticket price constraints.
+- Ticket persistence.
+- Event lifecycle management.
+- Manual event finalization.
+- Automatic event finalization.
 - Ticket validation rules.
+- Prevention of repeated ticket usage.
 - Concurrent ticket validation.
 
-### Concurrency Testing
+The listed test counts represent executed test cases, not a measured percentage of source code coverage.
 
-A dedicated integration test submits two concurrent validation requests for the same paid ticket.
+### Frontend Testing
 
-The expected behavior is:
+The frontend uses Vitest and React Testing Library.
 
-1. One request successfully validates the ticket.
-2. The ticket status changes to USED.
-3. The second request is rejected.
-4. The ticket cannot be admitted twice.
+Run the frontend test suite:
 
-This test demonstrates transactional business logic and database-level concurrency control.
-
-### Frontend Tests and Build
-
-The frontend testing configuration uses Vitest and React Testing Library.
-
-From the repository root:
-
-```cmd
+```powershell
 cd frontend
-npm ci
 npm test
+```
+
+Expected result:
+
+```text
+Test Files  3 passed (3)
+Tests       8 passed (8)
+```
+
+### Frontend Test Distribution
+
+| Test file | Tests |
+| --- | ---: |
+| Navbar.test.tsx | 4 |
+| Boton.test.tsx | 2 |
+| Campo.test.tsx | 2 |
+| Total | 8 |
+
+The current frontend tests cover navigation and selected reusable user interface components.
+
+### Production Frontend Build
+
+To verify TypeScript compilation and generate the production frontend assets:
+
+```powershell
+cd frontend
 npm run build
 ```
 
-Frontend tests cover selected user interface components.
+The build executes:
 
-Broader user flows have been checked manually. The eight automated frontend tests do not represent complete end-to-end coverage.
+```text
+tsc -b && vite build
+```
 
-### Local Functional Verification
+Generated files are stored in:
 
-The following functionalities have been tested manually:
+```text
+frontend/dist/
+```
 
-- User registration.
-- User authentication.
-- Login and logout.
-- Role-specific navigation.
-- Event discovery and filtering.
-- Event details.
-- Simulated ticket acquisition.
-- Digital ticket generation.
-- Personal ticket consultation.
-- Ticket cancellation.
-- Event creation and publication.
-- Manual event finalization.
-- Automatic event finalization.
-- Camera-based QR scanning.
-- Manual ticket validation.
-- Duplicate admission rejection.
-- Staff dashboard updates.
-- Responsive interface behavior.
+The production build was successfully generated during the final clean installation verification.
+
+A successful frontend build does not, by itself, constitute a complete production deployment.
 
 ### Clean Installation Verification
 
-Earlier versions were verified using independent clean installations, including manual and automated startup.
+The final clean-clone verification was completed on December 17, 2026.
 
-These tests used separate database environments to avoid modifying the original application data.
+The verification environment included:
 
-A final clean-clone verification of the current portfolio version is planned before publication.
+| Component | Environment |
+| --- | --- |
+| Operating system | Windows |
+| Java | 21 |
+| Spring Boot | 4.1.1 |
+| PostgreSQL | 18.6 |
+| Testcontainers | 2.0.5 |
+| Vitest | 5.1.0 |
+| Vite | 8.3.7 |
+| Infrastructure | Docker Desktop |
+
+The repository was cloned into a separate directory without reusing:
+
+- Existing frontend dependencies.
+- Previously compiled backend files.
+- Private configuration files.
+- The original PostgreSQL database.
+- Existing user accounts.
+- Existing event or ticket records.
+
+A new database password and JWT signing secret were configured.
+
+The automated startup script successfully initialized an independent PostgreSQL database and started both application layers.
+
+### Final Verification Results
+
+| Verification | Result |
+| --- | --- |
+| Independent repository clone | Passed |
+| Independent PostgreSQL volume | Passed |
+| Automated startup | Passed |
+| Database initialization | Passed |
+| Flyway migrations | 6/6 successful |
+| Initial artists | 5 |
+| Initial venues | 3 |
+| Automated backend tests | 64/64 passed |
+| Automated frontend tests | 8/8 passed |
+| Manual functional checks | 19/19 passed |
+| Concurrent ticket validation | Passed |
+| TypeScript compilation | Passed |
+| Production frontend build | Passed |
+| Git working tree after testing | Clean |
+
+### Manual Functional Verification
+
+The following application operations were successfully verified in the independent environment:
+
+- [x] User registration.
+- [x] User authentication.
+- [x] User profile access.
+- [x] Logout.
+- [x] Local role provisioning.
+- [x] Administrative dashboard access.
+- [x] Event creation.
+- [x] Artist association.
+- [x] Event publication.
+- [x] Public event catalog visibility.
+- [x] General ticket acquisition.
+- [x] VIP ticket acquisition.
+- [x] Digital QR code generation.
+- [x] Staff dashboard access.
+- [x] Paid ticket consultation.
+- [x] Camera-based QR validation.
+- [x] Duplicate ticket validation rejection.
+- [x] Attendance statistics updates.
+- [x] Administrative access restriction for USER accounts.
+
+### Recorded Execution Times
+
+| Operation | Recorded duration |
+| --- | ---: |
+| Backend clean compilation and tests | 29.016 seconds |
+| Frontend tests | 12.07 seconds |
+| Vite production build stage | 938 milliseconds |
+
+These durations were recorded during one local execution and may vary depending on hardware, cached dependencies, and system resources.
+
+Integration tests used a temporary PostgreSQL instance managed by Testcontainers.
+
+The application database and the automated testing database remained independent.
+
+These results demonstrate reproducible local installation and successful execution of the current test suite.
+
+They do not constitute a production deployment, exhaustive test coverage, or a comprehensive security certification.
 
 ## Security
 
-PulsePass incorporates multiple security mechanisms across the frontend, backend, and development environment.
+### Authentication and Authorization
 
-### Application Security
+PulsePass incorporates:
 
 - JWT-based authentication.
-- Role-based API authorization.
 - Password hashing.
-- Protected application operations.
-- Backend business-rule enforcement.
-- Frontend form validation.
-- Environment-based credential configuration.
-- Private configuration files excluded from Git.
-- SQL logging disabled by default.
-- Pessimistic locking for ticket validation and cancellation.
+- Role-based authorization.
+- Protected REST endpoints.
+- Protected frontend routes.
+- Token expiration.
+- Authentication state management.
+- Session cleanup during logout.
+- Server-side business rule validation.
 
-### Repository Security
+### Credential Management
 
-The repository history was analyzed using Gitleaks to identify potentially exposed credentials and sensitive information.
+Sensitive configuration is provided through environment variables.
 
-Gitleaks uses a narrowly scoped exception for a documented test-only JWT key.
+The repository includes an example configuration file but does not intentionally distribute local database passwords or operational JWT signing secrets.
 
-The latest repository history scan reported no unignored findings.
+The following files and directories are excluded from version control:
 
-### Dependency Security
+- Private local configuration files.
+- Environment files containing credentials.
+- Private key files.
+- Compiled backend files.
+- Frontend dependencies.
+- Frontend build output.
+- Local development logs.
+- IDE configuration files.
 
-Backend dependencies were analyzed using OWASP Dependency-Check.
+SQL logging is disabled by default.
 
-The embedded Apache Tomcat dependencies were updated to version 11.0.30 to address findings from the local dependency audit.
+### Repository Secret Scanning
 
-The backend test suite passed after the update.
+Gitleaks was used to inspect the repository history for potential exposed credentials.
 
-A subsequent OWASP scan using cached vulnerability data reported no vulnerable dependencies. The scan did not include Sonatype OSS Index analysis.
+A test-only JWT signing key was identified in the test configuration.
 
-Frontend dependency auditing was performed using:
+The key is intended exclusively for automated testing and is different from the locally configured operational signing secret.
 
-```bash
+A specific exception was documented in `.gitleaksignore` for the identified test-only key.
+
+A subsequent repository history scan completed successfully with no additional detected leaks under that configuration.
+
+Secret scanning does not guarantee that all possible sensitive information has been identified.
+
+### Backend Dependency Analysis
+
+OWASP Dependency-Check was used to analyze backend dependencies.
+
+The analysis identified reported vulnerabilities associated with Apache Tomcat 11.0.24.
+
+The embedded Tomcat dependencies were updated to version 11.0.30.
+
+Following the update:
+
+- Backend tests completed successfully.
+- Dependency versions were verified.
+- A subsequent dependency scan using the available cached vulnerability database reported no vulnerable dependencies.
+
+The result is limited to the vulnerability data and analyzers available during the scan.
+
+The Sonatype OSS Index analyzer was unavailable during the recorded analysis.
+
+### Frontend Dependency Analysis
+
+The frontend dependencies were reviewed using:
+
+```powershell
+cd frontend
 npm audit
 ```
 
-These checks reduce known risks but do not constitute a comprehensive production security audit or guarantee the absence of vulnerabilities.
+No unresolved audit findings were reported during the recorded frontend verification.
+
+Dependency security results can change over time as new vulnerabilities are disclosed.
+
+### Running Security Checks
+
+#### Gitleaks
+
+From the project root:
+
+```powershell
+docker run --rm --mount "type=bind,source=$($PWD.Path),target=/repo,readonly" ghcr.io/gitleaks/gitleaks:latest git /repo --gitleaks-ignore-path=/repo/.gitleaksignore --redact=100 --no-banner --log-opts="--all"
+```
+
+#### OWASP Dependency-Check
+
+From the backend directory:
+
+```powershell
+.\mvnw.cmd org.owasp:dependency-check-maven:13.1.0:check
+```
+
+An NVD API key may be required for reliable vulnerability database updates.
+
+If using an API key, provide it through an environment variable rather than committing it to the repository.
+
+#### npm Audit
+
+From the frontend directory:
+
+```powershell
+npm audit
+```
+
+### Security Scope
+
+The current security measures are appropriate for demonstrating application security concepts in a controlled local environment.
+
+Additional security hardening would be required before exposing the application to real customers or production infrastructure.
 
 ## Technical Skills Demonstrated
 
@@ -635,158 +1301,216 @@ These checks reduce known risks but do not constitute a comprehensive production
 - Java programming.
 - Object-oriented programming.
 - Spring Boot application development.
-- REST API design and implementation.
-- Layered software architecture.
+- REST API design.
+- Layered architecture.
 - Dependency injection.
+- Business logic implementation.
+- DTO-based API communication.
 - Transaction management.
-- Business-rule implementation.
-- Scheduled background tasks.
-- Concurrent request handling.
+- Scheduled operations.
+- Exception handling.
+- Authentication and authorization.
 
 ### Frontend Development
 
 - React application development.
 - TypeScript.
-- Responsive web design.
 - Component-based architecture.
+- Responsive web design.
 - Client-side routing.
 - API integration.
-- Server-state management.
 - Form validation.
-- QR code generation and scanning.
-- Role-specific user interfaces.
+- Server-state management.
+- Conditional rendering.
+- User interface design.
+- QR code generation.
+- Browser camera integration.
 
 ### Database Development
 
-- Relational database design.
 - PostgreSQL.
 - SQL.
+- Relational database design.
 - Object-relational mapping.
+- Entity relationships.
+- Database constraints.
 - Database migrations.
-- Data integrity constraints.
-- Transactional data persistence.
-- Pessimistic database locking.
+- Transactional persistence.
+- Pessimistic locking.
+- Concurrency control.
+
+### Testing and Quality Assurance
+
+- JUnit.
+- Spring Boot integration testing.
+- Testcontainers.
+- Vitest.
+- React Testing Library.
+- Functional testing.
+- Regression testing.
+- Concurrency testing.
+- Database migration testing.
+- Clean installation verification.
+- Build validation.
 
 ### Security and Infrastructure
 
 - JWT authentication.
 - Role-based access control.
-- Environment variable management.
-- Secret management.
+- Password hashing.
+- Environment-based configuration.
 - Docker container management.
 - Docker Compose.
 - Dependency vulnerability analysis.
-- Repository security auditing.
+- Repository secret scanning.
 - Git version control.
-
-### Software Quality
-
-- Automated testing.
-- Integration testing.
-- Concurrency testing.
-- Functional testing.
-- Debugging.
-- Technical documentation.
-- Dependency management.
-- Reproducible local environments.
+- GitHub repository management.
+- Automated local startup.
 
 ## Limitations and Roadmap
 
-PulsePass is an academic portfolio application, not a production ticketing service.
-
 ### Current Limitations
 
-- Ticket payments and revenue figures are simulated.
-- No external payment gateway is integrated.
-- Ticket prices are assigned by backend logic.
-- A production checkout should disclose the final price before confirmation.
-- QR codes identify tickets and are not cryptographic proof of ownership.
-- A dedicated admission opening window is not implemented.
-- Scheduled finalization requires a running backend and consistent application time configuration.
-- Staff and administrator provisioning is a local setup task.
-- Production deployment and operational hardening remain outside the current scope.
+- Ticket purchases are simulated.
+- No real payment gateway is integrated.
+- Ticket pricing is determined by backend rules rather than an advanced pricing management interface.
+- The application is designed primarily for local development and portfolio demonstration.
+- Administrative and staff roles are provisioned through controlled local database operations.
+- The QR code represents a ticket identifier and is not a rotating or cryptographically signed admission token.
+- Camera access depends on browser permissions and secure-context requirements.
+- Automatic event finalization requires the backend to remain running.
+- Legacy events without an end date are excluded from automatic finalization.
+- The current validation workflow does not enforce a configurable admission opening window.
+- Automated tests cover selected functionality rather than every possible application scenario.
+- Production deployment infrastructure has not been implemented.
+- A comprehensive production security assessment has not been completed.
 
 ### Planned Improvements
 
-- Payment gateway integration.
-- Expanded REST API documentation with OpenAPI.
-- Additional automated frontend tests.
-- End-to-end testing.
-- Continuous integration with GitHub Actions.
-- Production deployment configuration.
-- HTTPS configuration.
-- Application monitoring and logging.
-- Improved ticket pricing and checkout.
-- Event-specific admission windows.
-- Hosted application demonstration.
+- Real payment gateway integration.
+- Configurable ticket pricing.
+- Advanced event editing.
+- Dedicated role management interface.
+- Email verification.
+- Password recovery.
+- Ticket purchase confirmation emails.
+- Configurable admission time windows.
+- Cryptographically protected or rotating QR codes.
+- Expanded API documentation.
+- Additional backend and frontend tests.
+- End-to-end browser testing.
+- Code coverage reporting.
+- Continuous integration workflows.
+- Automated deployment pipelines.
+- Production Docker configuration.
+- HTTPS and production reverse proxy configuration.
+- Monitoring and structured logging.
+- Accessibility improvements.
+- Online demonstration environment.
 
 ## Project Status
 
-Functional full-stack academic project prepared for professional portfolio demonstration.
+PulsePass is a functional full-stack academic and professional portfolio project.
 
-| Area | Status |
-| --- | --- |
-| Backend Development | Completed |
-| Frontend Development | Completed |
-| PostgreSQL Integration | Completed |
-| REST API Integration | Completed |
-| Authentication and Authorization | Completed |
-| Responsive Interface Redesign | Completed |
-| Digital Ticketing | Completed |
-| QR Code Validation | Completed |
-| Event Lifecycle Management | Completed |
-| Automated Testing | Completed for current scope |
-| Concurrency Testing | Completed |
-| Local Security Auditing | Completed for current scope |
-| Docker Configuration | Completed |
-| Technical Documentation | Completed |
-| Final Clean-Clone Verification | Planned |
-| Production Deployment | Planned |
+### Completed
+
+- [x] Backend REST API.
+- [x] Responsive React frontend.
+- [x] PostgreSQL database integration.
+- [x] Database migration management.
+- [x] Authentication and authorization.
+- [x] Role-based application interfaces.
+- [x] Event discovery.
+- [x] Event administration.
+- [x] Digital ticket acquisition.
+- [x] Digital ticket QR generation.
+- [x] Camera-based ticket validation.
+- [x] Manual ticket validation.
+- [x] Duplicate admission prevention.
+- [x] Transactional concurrency control.
+- [x] Automatic event finalization.
+- [x] Administrative dashboard.
+- [x] Staff attendance dashboard.
+- [x] Docker configuration.
+- [x] Automated local startup script.
+- [x] Private credential configuration.
+- [x] Repository secret scanning.
+- [x] Dependency vulnerability analysis.
+- [x] Backend automated testing.
+- [x] Frontend automated testing.
+- [x] Independent clean installation.
+- [x] Final functional verification.
+- [x] Production frontend build verification.
+- [x] Application screenshots.
+- [x] Technical documentation.
+- [x] Demo account provisioning documentation.
+
+### Future Work
+
+- [ ] Production deployment.
+- [ ] Real payment processing.
+- [ ] Expanded automated test coverage.
+- [ ] Continuous integration and deployment.
+- [ ] Advanced production security hardening.
+- [ ] Public online demonstration.
 
 ## Author and Credits
 
-### Gabriela Garcia Orozco
+### Author
 
-**Systems Engineering Student | Full-Stack Developer**
+**Gabriela Garcia Orozco**
 
-Universidad del Magdalena, Colombia.
+Systems Engineering Student at Universidad del Magdalena, Colombia.
 
-PulsePass is an individual academic portfolio project covering backend and frontend development, relational database design, API integration, authentication and authorization, transactional ticketing, automated testing, responsive interface design, and Docker-based local setup.
+PulsePass was developed as an academic software engineering and professional portfolio project to demonstrate practical experience in full-stack application development.
 
 ### Technical Interests
 
 - Java and Spring Boot Development.
-- Full-Stack Web Development.
 - Backend Development.
+- Full-Stack Web Development.
 - REST API Development.
 - Software Architecture.
 - SQL and Database Management.
 - Python Programming.
-- Data Science and Analytics.
-- Software Security.
+- Data Science and Data Analytics.
+- Software Testing.
+- Application Security.
 
 GitHub: [ggarciaorozco](https://github.com/ggarciaorozco)
 
-### Photography
-
-Event and homepage photography sourced from [Unsplash](https://unsplash.com/).
-
-See the [Unsplash License](https://unsplash.com/license) for information about permitted image usage.
-
-Individual photo sources and any additional applicable rights should be verified before public distribution.
-
 ### Academic Context
 
-Developed as an academic software engineering project at Universidad del Magdalena, Colombia.
+Universidad del Magdalena
 
-The project demonstrates the practical application of software engineering principles through the design, implementation, testing, and documentation of a full-stack event management platform.
+Systems Engineering
+
+Santa Marta, Colombia
+
+The project demonstrates the practical application of software engineering principles, relational database management, object-oriented programming, full-stack development, application security, and software quality assurance.
+
+### Image Credits
+
+Event and promotional photography was sourced from [Unsplash](https://unsplash.com/).
+
+Images remain subject to their applicable usage terms and any relevant third-party rights.
+
+Unsplash license information:
+
+https://unsplash.com/license
+
+### Open Source Technologies
+
+PulsePass uses third-party libraries, frameworks, and development tools.
+
+Their respective licenses and ownership remain with their original authors and maintainers.
 
 ---
 
-<p align="center">
-    <strong>PulsePass</strong>
-    <br>
-    Full-Stack Event Management and Digital Ticketing Platform
-    <br>
-    Developed by Gabriela Garcia Orozco
-</p>
+Developed by Gabriela Garcia Orozco.
+
+Universidad del Magdalena, Colombia.
+
+Full-Stack Software Engineering Portfolio Project.
+
+Last verified: December 17, 2026.
