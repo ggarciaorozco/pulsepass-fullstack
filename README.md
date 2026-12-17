@@ -12,7 +12,7 @@
 ![Frontend Tests](https://img.shields.io/badge/Frontend_Tests-8%2F8-success)
 ![Functional Tests](https://img.shields.io/badge/Functional_Checks-19%2F19-success)
 ![Build](https://img.shields.io/badge/Build-Passing-success)
-
+![License](https://img.shields.io/badge/License-MIT-yellow.svg)
 PulsePass is a full-stack web application for event discovery, digital ticket acquisition, event administration, and access control. It integrates a Spring Boot REST API, a responsive React frontend, and a PostgreSQL database using a layered architecture.
 
 Developed as an academic and professional portfolio project at Universidad del Magdalena, Colombia, PulsePass demonstrates end-to-end application development, transactional business logic, role-based security, automated testing, and reproducible local installation.
@@ -40,6 +40,7 @@ The platform provides dedicated experiences for customers, event administrators,
 - [Limitations and Roadmap](#limitations-and-roadmap)
 - [Project Status](#project-status)
 - [Author and Credits](#author-and-credits)
+- [License](#license)
 
 ## Project Highlights
 
@@ -1504,6 +1505,18 @@ https://unsplash.com/license
 PulsePass uses third-party libraries, frameworks, and development tools.
 
 Their respective licenses and ownership remain with their original authors and maintainers.
+
+## License
+
+The original source code of PulsePass is licensed under the MIT License.
+
+See the [LICENSE](LICENSE) file for the full license terms.
+
+Copyright (c) 2026 Gabriela Garcia Orozco.
+
+Third-party libraries, fonts, photographs, and other external assets remain
+subject to their respective licenses and usage terms. The MIT License does
+not override those third-party rights.
 
 ---
 
