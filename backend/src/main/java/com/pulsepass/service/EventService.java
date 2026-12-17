@@ -46,7 +46,7 @@ public class EventService {
         if (!venue.isActive()) throw new ConflictException("La sede esta inactiva");
         Event event = Event.create(code, req.name().trim(), req.description(), req.category(),
                 req.eventDate(), req.minimumAge(), venue);
-        event.setEndDate(req.endDate());   
+        event.setEndDate(req.endDate());
         if (req.streamingUrl() != null && !req.streamingUrl().isBlank()) event.setStreamingUrl(req.streamingUrl().trim());
         return EventResponse.from(events.saveAndFlush(event));
     }

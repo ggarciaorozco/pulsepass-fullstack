@@ -77,7 +77,7 @@ public class TicketService {
         return tickets.findByUser_Email(email.trim().toLowerCase()).stream().map(TicketResponse::from).toList();
     }
 
-    
+
 /** STAFF/ADMIN: entradas pagadas y utilizadas del evento. */
     @Transactional(readOnly = true)
     public List<TicketResponse> listPaidByEvent(String eventCode) {
@@ -114,7 +114,7 @@ public class TicketService {
     }
 
     /** STAFF/ADMIN (lo exige SecurityConfig). Solo PAID -> USED. */
-    
+
 /** STAFF/ADMIN: validacion segura de ingreso. */
     public TicketResponse use(String ticketCode) {
 

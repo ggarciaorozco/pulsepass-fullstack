@@ -124,5 +124,3 @@ export function IconoFlechaDerecha(props: IconoProps) {
     </svg>
   );
 }
-
-

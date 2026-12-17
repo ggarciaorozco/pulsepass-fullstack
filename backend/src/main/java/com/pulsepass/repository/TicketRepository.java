@@ -57,7 +57,7 @@ public interface TicketRepository extends JpaRepository<Ticket, Long> {
         String eventCode,
         Collection<TicketStatus> statuses
         );
-        
+
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("""
         SELECT t
